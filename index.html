@@ -25,7 +25,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--fundo); color: var(--texto);
     font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  body { min-height: 100dvh; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .moldura { max-width: 520px; margin: 0 auto; }
 
   /* topo com onda */
@@ -209,10 +209,10 @@
   .instalar .txt { flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 600; line-height: 1.35; }
   .instalar .txt b { display: block; font-size: 1.02rem; font-weight: 800; }
   .instalar .pill { flex: none; border-radius: 12px; padding: 11px 14px; font-weight: 800; font-size: 0.86rem; color: var(--anil); background: #fff; }
-  .folha { position: fixed; inset: 0; z-index: 40; background: rgba(10,13,60,0.6); display: flex; align-items: flex-end; justify-content: center; }
+  .folha { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 40; background: rgba(10,13,60,0.6); display: flex; align-items: flex-end; justify-content: center; }
   .folha[hidden] { display: none; }
   .folha .cx { position: relative; background: #fff; color: var(--texto); border-radius: 26px 26px 0 0; width: 100%; max-width: 520px;
-    padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); animation: sobefolha 0.3s ease-out; max-height: 92dvh; overflow-y: auto; }
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); animation: sobefolha 0.3s ease-out; max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
   @keyframes sobefolha { from { transform: translateY(40px); opacity: 0; } }
   .folha h2 { margin: 0 44px 4px 0; font-size: 1.25rem; }
   .folha .sub2 { margin: 0 0 16px; color: var(--suave); font-size: 0.86rem; font-weight: 600; }
@@ -259,7 +259,7 @@
   .alertas .dupla { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
   .alertas .botao { margin-top: 0; } .alertas .botao[aria-pressed="true"] { background: var(--cheio); }
   .alertas .botao.leve { background: var(--ceu-claro); color: var(--anil); }
-  .alarme { position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at 50% 30%, #14407a, var(--anil-escuro)); color: #fff;
+  .alarme { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; background: radial-gradient(circle at 50% 30%, #14407a, var(--anil-escuro)); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; }
   .alarme[hidden] { display: none; }
   .alarme svg { width: 150px; height: 90px; animation: buzina 0.45s ease-in-out infinite alternate; }
@@ -268,9 +268,9 @@
   .alarme p { font-size: 1.05rem; font-weight: 600; margin: 0 0 34px; opacity: 0.92; }
   .alarme button { border: 0; border-radius: 18px; padding: 18px 34px; font: inherit; font-weight: 800; font-size: 1.1rem; color: var(--anil); background: #fff; cursor: pointer; }
   .galeria img, .item .foto img, [data-foto] { cursor: zoom-in; }
-  .visor { position: fixed; inset: 0; z-index: 45; background: rgba(4,12,26,0.97); display: none; }
+  .visor { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 45; background: rgba(4,12,26,0.97); display: none; }
   .visor.aberto { display: block; }
-  .visor .rolo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  .visor .rolo { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
     padding: calc(env(safe-area-inset-top) + 58px) 0 calc(env(safe-area-inset-bottom) + 54px); touch-action: pan-y; }
   .visor img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
   .visor.zoom .rolo { display: block; overflow: auto; padding: 0; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
@@ -286,7 +286,7 @@
 
   /* cadastro do cliente */
   html:not(.com-conta) body { overflow: hidden; }
-  .portao { position: fixed; inset: 0; z-index: 30; background: var(--fundo); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .portao { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; background: var(--fundo); overflow-y: auto; -webkit-overflow-scrolling: touch; }
   html.com-conta .portao { display: none; }
   .portao .cabeca { background: var(--anil); color: #fff; padding: max(22px, env(safe-area-inset-top)) 20px 24px; border-radius: 0 0 26px 26px; }
   .portao .cabeca > div { max-width: 488px; margin: 0 auto; }
@@ -325,7 +325,7 @@
   .escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .escolha.quatro { grid-template-columns: repeat(2, 1fr); }
   .escolha label { position: relative; display: block; }
-  .escolha input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .escolha input { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
   .escolha span { display: grid; place-items: center; min-height: 48px; padding: 8px 6px; border-radius: 14px; border: 1px solid var(--linha); background: var(--branco);
     font-size: 0.84rem; font-weight: 700; color: var(--suave); text-align: center; }
   .escolha input:checked + span { background: var(--anil); border-color: var(--anil); color: #fff; }
@@ -350,6 +350,8 @@
   .doc p { margin: 0 0 9px; } .doc ul, .doc ol { padding-left: 18px; margin: 0 0 10px; } .doc a { color: var(--anil); font-weight: 700; }
   .doc table { width: 100%; border-collapse: collapse; margin-bottom: 10px; } .doc td, .doc th { border: 1px solid var(--linha); padding: 6px; text-align: left; vertical-align: top; }
   .doc .versao { text-align: left; font-size: 0.76rem; margin-bottom: 10px; }
+  .ob { color: var(--cheio); font-style: normal; font-weight: 800; }
+  .regras-t { margin: -4px 0 6px; font-size: 0.78rem; font-weight: 700; color: var(--suave); }
 </style>
 <script>try { if (localStorage.getItem("fila-cliente") || localStorage.getItem("fila-dono")) document.documentElement.classList.add("com-conta"); } catch (x) {}</script>
 </head>
@@ -408,12 +410,12 @@
     <section class="tela" id="t-servicos">
       <h2>Como lavamos seu carro</h2>
       <p class="nota">O primeiro lava-rápido drive-thru de Itumbiara. Sem agendamento: é só chegar. Todos os dias, das 08h às 18h30.</p>
-      <div class="item"><div class="foto"><img src="fotos/lavagem-rapida.jpg" alt="" loading="lazy"></div><div><b>Lavagem rápida</b><p>Você nem precisa sair do carro. De 10 a 15 minutos.</p><span class="valor">R$ 30,00</span></div></div>
-      <div class="item"><div class="foto"><img src="fotos/lavagem-completa.jpg" alt="" loading="lazy"></div><div><b>Lavagem completa</b><p>Por fora e por dentro. Em média, de 40 a 50 minutos.</p><span class="valor"><small>a partir de</small> R$ 75,00</span></div></div>
-      <div class="item"><div class="foto"><img src="fotos/hydrox.jpg" alt="" loading="lazy"></div><div><b>Proteção de pintura Hydrox</b><p>Adicional da Vonixx: até 10 meses de proteção em uma lavagem, com alto brilho e repelência à água na pintura e nos vidros.</p><span class="tag breve">consulte o valor na unidade</span></div></div>
-      <h2>Etapas da lavagem</h2>
+      <div class="item"><div class="foto"><img src="fotos/lavagem-rapida.jpg" alt="" loading="lazy"></div><div><b>Ducha simples</b><p>Você nem precisa sair do carro. De 10 a 15 minutos.</p><span class="valor">R$ 30,00</span></div></div>
+      <div class="item"><div class="foto"><img src="fotos/lavagem-completa.jpg" alt="" loading="lazy"></div><div><b>Ducha completa</b><p>Por fora e por dentro. Em média, de 40 a 50 minutos.</p><span class="valor"><small>a partir de</small> R$ 75,00</span></div></div>
+      <div class="item"><div class="foto"><img src="fotos/hydrox.jpg" alt="" loading="lazy"></div><div><b>Proteção de pintura Hydrox</b><p>Adicional da Vonixx: até 10 meses de proteção em uma ducha, com alto brilho e repelência à água na pintura e nos vidros.</p><span class="tag breve">consulte o valor na unidade</span></div></div>
+      <h2>Etapas da ducha</h2>
       <div class="grade">
-        <div class="servico fotografia" data-foto="etapa-espuma" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-espuma.jpg)"><b>Pré-lavagem</b><small>Vem primeiro, para evitar riscos na pintura.</small></div>
+        <div class="servico fotografia" data-foto="etapa-espuma" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-espuma.jpg)"><b>Espuma</b><small>Vem primeiro, para evitar riscos na pintura.</small></div>
         <div class="servico fotografia" data-foto="etapa-escovao" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-escovao.jpg)"><b>Escovão</b><small>Cerdas especiais, que limpam sem riscar.</small></div>
         <div class="servico fotografia" data-foto="etapa-ducha" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-ducha.jpg)"><b>Ducha manual</b><small>Opção para quem prefere ainda mais cuidado.</small></div>
         <div class="servico fotografia" data-foto="etapa-acabamento" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-acabamento.jpg)"><b>Acabamento</b><small>Cuidado nos detalhes e pretinho na roda.</small></div>
@@ -436,7 +438,7 @@
 
     <section class="tela" id="t-locacao">
       <h2>Pop Locações</h2>
-      <p class="nota">Locação de carretinhas e de mini caçambas. Av. Afonso Pena, 260, Itumbiara, anexo ao Pop Ducha.</p>
+      <p class="nota">Aluguel de carretinhas e de mini caçambas. Av. Afonso Pena, 260, Itumbiara, anexo ao Pop Ducha.</p>
       <div class="prazos"><div><b>24 h</b>diária</div><div><b>6 h</b>meio período</div><div><b>2 h</b>locação rápida</div></div>
       <p class="nota">Aberto todos os dias, inclusive nos fins de semana e feriados.</p>
       <div id="carretas"></div>
@@ -446,7 +448,7 @@
       <div class="galeria">
         <img src="fotos/loc-destaque-funciona.jpg" alt="Como funciona: entregamos no local, você enche no seu tempo, retiramos quando estiver cheia." loading="lazy">
         <img src="fotos/loc-destaque-obra.jpg" alt="Obra menor não precisa de caçamba gigante." loading="lazy">
-        <img src="fotos/loc-destaque-cacambas.jpg" alt="Locação de mini caçambas em Itumbiara." loading="lazy">
+        <img src="fotos/loc-destaque-cacambas.jpg" alt="Aluguel de mini caçambas em Itumbiara." loading="lazy">
         <img src="fotos/loc-destaque-aluguel.jpg" alt="Aluguel de carretinhas: diária, meio período e locação rápida." loading="lazy">
         <img src="fotos/loc-cacamba-carreta.jpg" alt="Mini caçamba na carreta de entrega." loading="lazy">
       </div>
@@ -483,7 +485,7 @@
 <nav aria-label="Seções"><div role="tablist">
   <button role="tab" aria-selected="true" data-tela="t-fila"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 15v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1zm3-4h12l-1.3-3.4H7.3z"/></svg>Fila</button>
   <button role="tab" aria-selected="false" data-tela="t-servicos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 4.5 6 7.800 6 11.500A6 6 0 0 1 6 13.500C6 9.800 9 6.500 12 2z"/></svg>Serviços</button>
-  <button role="tab" aria-selected="false" data-tela="t-locacao"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h13v8H9.900a2.500 2.500 0 0 0-4.800 0H2zm15 6h5v2h-5zM7.500 18a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg>Locação</button>
+  <button role="tab" aria-selected="false" data-tela="t-locacao"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h13v8H9.900a2.500 2.500 0 0 0-4.800 0H2zm15 6h5v2h-5zM7.500 18a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg>Aluguel</button>
   <button role="tab" aria-selected="false" data-tela="t-loja"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1.500 14h-15L3 7zm2 0h8V6a4 4 0 0 0-8 0z"/></svg>Loja</button>
   <button role="tab" aria-selected="false" data-tela="t-dono" id="nav-dono" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10zm6.500 0V4h3v16zM17 20v-7h3v7z"/></svg>Dono</button>
 </div></nav>
@@ -530,14 +532,15 @@
       <h2>Crie o seu cadastro</h2>
       <p class="nota">É uma vez só. Depois o aplicativo abre direto na fila.</p>
       <form id="f-cadastro" novalidate>
+        <p class="nota" style="margin:0 0 12px">Os campos com <i class="ob">*</i> são obrigatórios.</p>
         <div id="c-campos"></div>
         <p class="sec">Senha</p>
-        <label class="campo">Crie uma senha<input type="password" id="c-senha" autocomplete="new-password" maxlength="72"></label>
-        <ul class="regras" data-de="c-senha"><li data-r="tam">8 caracteres ou mais</li><li data-r="letra">uma letra</li><li data-r="num">um número</li></ul>
-        <label class="campo">Repita a senha<input type="password" id="c-senha2" autocomplete="new-password" maxlength="72"></label>
+        <label class="campo">Crie uma senha <i class="ob">*</i><input type="password" id="c-senha" autocomplete="new-password" maxlength="72"></label>
+        <p class="regras-t">A senha deve conter:</p><ul class="regras" data-de="c-senha"><li data-r="tam">mínimo de 8 caracteres</li><li data-r="letra">letra</li><li data-r="num">número</li><li data-r="esp">caractere especial, como @ # $ !</li></ul>
+        <label class="campo">Repita a senha <i class="ob">*</i><input type="password" id="c-senha2" autocomplete="new-password" maxlength="72"><small id="c-senha2-nota"></small></label>
         <label class="aceite"><input type="checkbox" data-ver="c-senha,c-senha2"><span>Mostrar a senha</span></label>
         <label class="aceite"><input type="checkbox" id="c-novidades"><span>Quero receber novidades e promoções do Pop Ducha por WhatsApp e e-mail (opcional).</span></label>
-        <label class="aceite" id="c-aceite-cx"><input type="checkbox" id="c-aceite"><span>Li e concordo com os <button type="button" class="link miudo" data-doc="termos">Termos de Uso</button> e a <button type="button" class="link miudo" data-doc="privacidade">Política de Privacidade</button>.</span></label>
+        <label class="aceite" id="c-aceite-cx"><input type="checkbox" id="c-aceite"><span>Li e concordo com os <button type="button" class="link miudo" data-doc="termos">Termos de Uso</button> e a <button type="button" class="link miudo" data-doc="privacidade">Política de Privacidade</button>. <i class="ob">*</i></span></label>
         <p class="erro" id="c-erro" role="alert"></p>
         <button class="botao" id="c-enviar">Criar cadastro</button>
       </form>
@@ -550,9 +553,9 @@
       <form id="f-codigo" novalidate>
         <label class="campo codigo">Código<input id="k-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
         <div id="k-senhas" hidden>
-          <label class="campo">Senha nova<input type="password" id="k-senha" autocomplete="new-password" maxlength="72"></label>
-          <ul class="regras" data-de="k-senha"><li data-r="tam">8 caracteres ou mais</li><li data-r="letra">uma letra</li><li data-r="num">um número</li></ul>
-          <label class="campo">Repita a senha nova<input type="password" id="k-senha2" autocomplete="new-password" maxlength="72"></label>
+          <label class="campo">Senha nova <i class="ob">*</i><input type="password" id="k-senha" autocomplete="new-password" maxlength="72"></label>
+          <p class="regras-t">A senha deve conter:</p><ul class="regras" data-de="k-senha"><li data-r="tam">mínimo de 8 caracteres</li><li data-r="letra">letra</li><li data-r="num">número</li><li data-r="esp">caractere especial, como @ # $ !</li></ul>
+          <label class="campo">Repita a senha nova <i class="ob">*</i><input type="password" id="k-senha2" autocomplete="new-password" maxlength="72"><small id="k-senha2-nota"></small></label>
           <label class="aceite"><input type="checkbox" data-ver="k-senha,k-senha2"><span>Mostrar a senha</span></label>
         </div>
         <p class="erro" id="k-erro" role="alert"></p>
@@ -801,13 +804,13 @@ function desenhar() {
       const [rotulo, cor] = u.fechada ? ["Fechada", "var(--parado)"] : u.vivo ? nivel(u.veiculos) : ["Sem leitura", "var(--parado)"];
       const lavando = u.vivo && u.veiculos > 0 ? 1 : 0, aguardando = u.vivo ? Math.max(0, u.veiculos - 1) : 0;
       const espera = !u.vivo ? "—" : u.veiculos === 0 ? "sem espera" : u.espera_s != null ? minutos(u.espera_s) : u.permanencia_media_s != null ? minutos(u.veiculos * u.permanencia_media_s) : "—";
-      const pista = montarPista(u, filasAntes[u.unidade] ?? 99);
+      const pista = montarPista(u, (filasAntes[u.unidade] != null ? filasAntes[u.unidade] : 99));
       filasAntes[u.unidade] = u.vivo ? (u.veiculos || 0) : 0;
       return `<article class="cartao ${u.vivo ? "vivo" : ""}" style="--cor:${cor}">
         <div class="linha1"><div><div class="nome">${u.nome}</div><div class="ender">${u.ender}</div>${u.expediente ? `<div class="ender">Todos os dias, das ${u.expediente}</div>` : ""}</div><div class="selo">${rotulo}</div></div>
         ${pista}
         ${u.vivo && u.veiculos ? `<div class="tipos">${resumoTipos(filaDe(u))}</div>` : ""}
-        <div class="placar"><div class="lav"><b>${u.vivo ? lavando : "–"}</b>lavando agora</div><div><b>${u.vivo ? aguardando : "–"}</b>aguardando</div></div>
+        <div class="placar"><div class="lav"><b>${u.vivo ? lavando : "–"}</b>na ducha agora</div><div><b>${u.vivo ? aguardando : "–"}</b>aguardando</div></div>
         <div class="dados">
           <div class="dado"><span>Espera estimada</span><strong>${espera}</strong></div>
           <div class="dado"><span>Tempo por veículo</span><strong>${minutos(u.permanencia_media_s)}</strong></div>
@@ -1154,7 +1157,7 @@ if (nativo) { try { pref.ligado = !!JSON.parse(nativo.estado()).ligado; guardar(
     else if (dy > 90 && dy > Math.abs(dx) * 1.5) sair();                                                                    // arrastar para baixo fecha
   }, { passive: true });
 })();
-const VERSAO_WEB = "2.6";
+const VERSAO_WEB = "2.7";
 (() => {
   let app = ""; try { if (nativo && nativo.versao) app = nativo.versao(); } catch (x) {}
   document.getElementById("versao").textContent = "Pop Ducha · " + (nativo ? "aplicativo Android " + (app || "1.2 ou anterior") + " · " : "") + "tela " + VERSAO_WEB;
@@ -1348,7 +1351,7 @@ const digitos = t => String(t || "").replace(/\D/g, "");
 const contaApi = (acao, corpo) => fetch(URL_CONTA, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" },
   body: JSON.stringify(Object.assign({ acao }, corpo)) }).then(r => r.json()).catch(() => null);
 const rpcCli = (nome, corpo) => rpc(nome, corpo).then(r => r.json()).catch(() => null);
-const senhaBoa = s => s.length >= 8 && s.length <= 72 && /[A-Za-zÀ-ÿ]/.test(s) && /[0-9]/.test(s);
+const senhaBoa = s => s.length >= 8 && s.length <= 72 && /[A-Za-zÀ-ÿ]/.test(s) && /[0-9]/.test(s) && /[^A-Za-zÀ-ÿ0-9\s]/.test(s);
 const emailBom = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
 const MSG_CAMPO = {
@@ -1356,7 +1359,7 @@ const MSG_CAMPO = {
   nascimento: "Confira a data de nascimento: dia, mês e ano.", idade: "O cadastro é para maiores de 18 anos.", profissao: "Digite a profissão.",
   cep: "Digite o CEP com 8 números.", logradouro: "Digite a rua.", numero: "Digite o número do endereço. Se não tiver, escreva S/N.",
   complemento: "O complemento ficou longo demais.", bairro: "Confira o bairro.", cidade: "Digite a cidade.", uf: "Digite a sigla do estado, com 2 letras.",
-  senha: "A senha precisa de 8 caracteres ou mais, com letra e número.", senha2: "As duas senhas não são iguais.", aceite: "Marque que leu e concorda com os Termos de Uso e a Política de Privacidade.", interesse: "Escolha o que você usa no Pop Ducha.",
+  senha: "A senha deve ter no mínimo 8 caracteres, com letra, número e caractere especial (como @ # $ !).", senha2: "As duas senhas não são iguais.", aceite: "Marque que leu e concorda com os Termos de Uso e a Política de Privacidade.", interesse: "Escolha o que você usa no Pop Ducha.",
   placa: "Confira a placa: 3 letras e 4 caracteres, como ABC1D23 ou ABC1234.", tipo: "Escolha o tipo do veículo.", modelo: "Digite a marca e o modelo.", cor: "A cor ficou longa demais.",
 };
 const ID_CAMPO = { whatsapp: "zap", nascimento: "nasc", idade: "nasc", profissao: "prof", logradouro: "rua", numero: "num", complemento: "comp" };
@@ -1380,31 +1383,32 @@ function msgCli(r) {
 
 // Campos de dados pessoais e endereço: os mesmos no cadastro (c) e em Minha conta (m).
 const camposCli = px => `
-  <label class="campo">Nome completo<input id="${px}-nome" autocomplete="name" autocapitalize="words" maxlength="120"></label>
-  <label class="campo">WhatsApp com DDD<input id="${px}-zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(64) 99999-9999" maxlength="15"></label>
-  ${px === "c" ? `<label class="campo">E-mail<input id="c-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="160"><small>O código de confirmação chega neste e-mail.</small></label>` : ""}
+  <label class="campo">Nome completo <i class="ob">*</i><input id="${px}-nome" autocomplete="name" autocapitalize="words" maxlength="120"></label>
+  <label class="campo">WhatsApp com DDD <i class="ob">*</i><input id="${px}-zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(64) 99999-9999" maxlength="15"></label>
+  ${px === "c" ? `<label class="campo">E-mail <i class="ob">*</i><input id="c-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="160"><small>O código de confirmação chega neste e-mail.</small></label>` : ""}
   <div class="duas">
-    <label class="campo">Data de nascimento<input id="${px}-nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></label>
-    <label class="campo">Profissão<input id="${px}-prof" autocomplete="organization-title" maxlength="80"></label>
+    <label class="campo">Data de nascimento <i class="ob">*</i><input id="${px}-nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></label>
+    <label class="campo">Profissão <i class="ob">*</i><input id="${px}-prof" autocomplete="organization-title" maxlength="80"></label>
   </div>
-  <p class="sec">O que você usa no Pop Ducha?</p>
+  <p class="sec">O que você usa no Pop Ducha? <i class="ob">*</i></p>
   <div class="escolha" id="${px}-interesse" role="radiogroup" aria-label="O que você usa no Pop Ducha">
-    <label><input type="radio" name="${px}-int" value="lavagem"><span>Lavagem</span></label>
-    <label><input type="radio" name="${px}-int" value="locacao"><span>Locação</span></label>
+    <label><input type="radio" name="${px}-int" value="lavagem"><span>Ducha</span></label>
+    <label><input type="radio" name="${px}-int" value="locacao"><span>Aluguel</span></label>
     <label><input type="radio" name="${px}-int" value="ambos"><span>Os dois</span></label>
   </div>
+  <p class="nota" style="margin:-4px 0 12px">Aluguel de carretinha e de mini caçamba.</p>
   <p class="sec">Endereço</p>
-  <label class="campo">CEP<input id="${px}-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><small id="${px}-cep-nota">Digite o CEP e o endereço aparece sozinho.</small></label>
+  <label class="campo">CEP <i class="ob">*</i><input id="${px}-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><small id="${px}-cep-nota">Digite o CEP e o endereço aparece sozinho.</small></label>
   <div id="${px}-end" hidden>
-    <label class="campo">Rua<input id="${px}-rua" autocomplete="address-line1" maxlength="160"></label>
+    <label class="campo">Rua <i class="ob">*</i><input id="${px}-rua" autocomplete="address-line1" maxlength="160"></label>
     <div class="duas n">
-      <label class="campo">Número<input id="${px}-num" maxlength="15"></label>
+      <label class="campo">Número <i class="ob">*</i><input id="${px}-num" maxlength="15"></label>
       <label class="campo">Complemento (opcional)<input id="${px}-comp" maxlength="80"></label>
     </div>
-    <label class="campo">Bairro<input id="${px}-bairro" maxlength="100"></label>
+    <label class="campo">Bairro <i class="ob">*</i><input id="${px}-bairro" maxlength="100"></label>
     <div class="duas c">
-      <label class="campo">Cidade<input id="${px}-cidade" maxlength="100"></label>
-      <label class="campo">Estado<input id="${px}-uf" maxlength="2" autocapitalize="characters"></label>
+      <label class="campo">Cidade <i class="ob">*</i><input id="${px}-cidade" maxlength="100"></label>
+      <label class="campo">Estado <i class="ob">*</i><input id="${px}-uf" maxlength="2" autocapitalize="characters"></label>
     </div>
   </div>`;
 const MASCARA = {
@@ -1537,10 +1541,17 @@ function irCodigo(email, modoNovo, espera) {
 ligarCamposCli("c"); ligarCamposCli("m");
 document.querySelectorAll(".regras").forEach(lista => {
   $d(lista.dataset.de).addEventListener("input", e => {
-    const s = e.target.value, ok = { tam: s.length >= 8, letra: /[A-Za-zÀ-ÿ]/.test(s), num: /[0-9]/.test(s) };
+    const s = e.target.value, ok = { tam: s.length >= 8, letra: /[A-Za-zÀ-ÿ]/.test(s), num: /[0-9]/.test(s), esp: /[^A-Za-zÀ-ÿ0-9\s]/.test(s) };
     lista.querySelectorAll("li").forEach(li => li.classList.toggle("ok", ok[li.dataset.r]));
   });
 });
+// Confirmação da senha: avisa na hora se as duas são iguais.
+for (const px of ["c", "k"]) {
+  const a = $d(px + "-senha"), b = $d(px + "-senha2"), nota = $d(px + "-senha2-nota");
+  const ver = () => { const igual = a.value === b.value;
+    nota.textContent = !b.value ? "" : igual ? "As duas senhas são iguais." : "As duas senhas não são iguais."; nota.className = igual ? "bom" : "ruim"; };
+  a.addEventListener("input", ver); b.addEventListener("input", ver);
+}
 document.querySelectorAll("[data-ver]").forEach(c => c.addEventListener("change", () => c.dataset.ver.split(",").forEach(id => { $d(id).type = c.checked ? "text" : "password"; })));
 document.querySelectorAll("[data-vista]").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.vista === "pc-esqueci") $d("q-email").value = $d("e-email").value;
@@ -1696,7 +1707,7 @@ $d("dono-sair").addEventListener("click", () => setTimeout(pintarPortao, 0));
 const VERSAO_TERMOS = "2026-12-13";
 const escH = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_TIPO = { compacto: "Carro", suv: "SUV", caminhonete: "Caminhonete", moto: "Moto" };
-const NOME_INT = { lavagem: "Só lavagem", locacao: "Só locação", ambos: "Lavagem e locação" };
+const NOME_INT = { lavagem: "Só ducha", locacao: "Só aluguel", ambos: "Ducha e aluguel" };
 
 // Termos de Uso e Política de Privacidade: o mesmo texto das páginas públicas, aberto dentro do aplicativo.
 const DOCS = { termos: ["Termos de Uso", "termos.html"], privacidade: ["Política de Privacidade", "privacidade.html"] };
@@ -1805,7 +1816,7 @@ function pintarNumerosClientes() {
       <div class="kpi"><span>Tela inicial</span><b>${a.pwa}</b></div><div class="kpi"><span>Navegador</span><b>${a.navegador}</b></div></div>
     <div class="quando">${tantos(a.hoje, "aparelho abriu", "aparelhos abriram")} o aplicativo hoje. Atualizado em ${d.gerado_em}.</div>`;
   $d("dc-perfil").innerHTML =
-    fatias("O que o cliente usa", [["Só lavagem", d.interesse.lavagem], ["Só locação", d.interesse.locacao], ["Lavagem e locação", d.interesse.ambos]], "Informado pelo cliente no cadastro.")
+    fatias("O que o cliente usa", [["Só ducha", d.interesse.lavagem], ["Só aluguel", d.interesse.locacao], ["Ducha e aluguel", d.interesse.ambos]], "Informado pelo cliente no cadastro.")
     + fatias("Veículos cadastrados", [["Carro", v.compacto], ["SUV", v.suv], ["Caminhonete", v.caminhonete], ["Moto", v.moto]], tantos(v.clientes_com, "cliente tem", "clientes têm") + " veículo cadastrado.")
     + fatias("Cidade", d.cidades.map(x => [x.nome, x.n])) + fatias("Idade", d.idades.map(x => [x.nome, x.n])) + fatias("Profissões mais comuns", d.profissoes.map(x => [x.nome, x.n]));
 }
