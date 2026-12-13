@@ -267,6 +267,22 @@
   .alarme h2 { font-size: 1.9rem; font-weight: 800; margin: 26px 0 10px; line-height: 1.15; text-wrap: balance; }
   .alarme p { font-size: 1.05rem; font-weight: 600; margin: 0 0 34px; opacity: 0.92; }
   .alarme button { border: 0; border-radius: 18px; padding: 18px 34px; font: inherit; font-weight: 800; font-size: 1.1rem; color: var(--anil); background: #fff; cursor: pointer; }
+  .galeria img, .item .foto img, [data-foto] { cursor: zoom-in; }
+  .visor { position: fixed; inset: 0; z-index: 45; background: rgba(4,12,26,0.97); display: none; }
+  .visor.aberto { display: block; }
+  .visor .rolo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    padding: calc(env(safe-area-inset-top) + 58px) 0 calc(env(safe-area-inset-bottom) + 54px); touch-action: pan-y; }
+  .visor img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+  .visor.zoom .rolo { display: block; overflow: auto; padding: 0; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+  .visor.zoom img { width: min(240%, 2400px); max-width: none; max-height: none; cursor: zoom-out; }
+  .visor button { position: absolute; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%;
+    background: rgba(255,255,255,0.18); color: #fff; font: 700 26px/1 system-ui, sans-serif; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .visor button[hidden] { display: none; }
+  .visor .x { top: calc(env(safe-area-inset-top) + 8px); right: 10px; }
+  .visor .seta { top: 50%; margin-top: -23px; } .visor .ant { left: 8px; } .visor .prox { right: 8px; }
+  .visor .leg { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 12px); margin: 0; padding: 0 18px;
+    text-align: center; color: #fff; font-size: 0.8rem; font-weight: 600; line-height: 1.35; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  .visor.zoom .seta, .visor.zoom .leg { display: none; }
 </style>
 </head>
 <body>
@@ -328,10 +344,10 @@
       <div class="item"><div class="foto"><img src="fotos/hydrox.jpg" alt="" loading="lazy"></div><div><b>Proteção de pintura Hydrox</b><p>Adicional da Vonixx: até 10 meses de proteção em uma lavagem, com alto brilho e repelência à água na pintura e nos vidros.</p><span class="tag breve">consulte o valor na unidade</span></div></div>
       <h2>Etapas da lavagem</h2>
       <div class="grade">
-        <div class="servico fotografia" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-espuma.jpg)"><b>Pré-lavagem</b><small>Vem primeiro, para evitar riscos na pintura.</small></div>
-        <div class="servico fotografia" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-escovao.jpg)"><b>Escovão</b><small>Cerdas especiais, que limpam sem riscar.</small></div>
-        <div class="servico fotografia" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-ducha.jpg)"><b>Ducha manual</b><small>Opção para quem prefere ainda mais cuidado.</small></div>
-        <div class="servico fotografia" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-acabamento.jpg)"><b>Acabamento</b><small>Cuidado nos detalhes e pretinho na roda.</small></div>
+        <div class="servico fotografia" data-foto="etapa-espuma" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-espuma.jpg)"><b>Pré-lavagem</b><small>Vem primeiro, para evitar riscos na pintura.</small></div>
+        <div class="servico fotografia" data-foto="etapa-escovao" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-escovao.jpg)"><b>Escovão</b><small>Cerdas especiais, que limpam sem riscar.</small></div>
+        <div class="servico fotografia" data-foto="etapa-ducha" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-ducha.jpg)"><b>Ducha manual</b><small>Opção para quem prefere ainda mais cuidado.</small></div>
+        <div class="servico fotografia" data-foto="etapa-acabamento" role="button" tabindex="0" style="background-image:linear-gradient(rgba(7,26,54,0.10) 30%, rgba(7,26,54,0.92)),url(fotos/etapa-acabamento.jpg)"><b>Acabamento</b><small>Cuidado nos detalhes e pretinho na roda.</small></div>
       </div>
       <h2>Novidades</h2>
       <div class="galeria">
@@ -433,6 +449,13 @@
 <div class="alarme" id="chamada" role="alertdialog" aria-labelledby="ch-titulo" hidden>
   <svg viewBox="0 0 62 36" aria-hidden="true"><path d="M3 26v-6c0-2 1-3 3-3l6-1 6-8c1-2 2-2 4-2h17c2 0 3 0 4 2l7 8 6 1c2 0 3 1 3 3v6c0 1-1 2-2 2H5c-1 0-2-1-2-2z" fill="#10a9e4" stroke="#fff" stroke-width="1.6"/><path d="M22 8h8v8H16zM33 8h7l6 8H33z" fill="#d9f0fb"/><circle cx="16" cy="28" r="6" fill="#fff"/><circle cx="46" cy="28" r="6" fill="#fff"/></svg>
   <h2 id="ch-titulo"></h2><p id="ch-corpo"></p><button id="ch-ok">Ok, estou indo</button>
+</div>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <div class="rolo" id="visor-rolo"><img id="visor-img" alt=""></div>
+  <button type="button" class="x" id="visor-x" aria-label="Fechar">&times;</button>
+  <button type="button" class="seta ant" id="visor-ant" aria-label="Imagem anterior">&lsaquo;</button>
+  <button type="button" class="seta prox" id="visor-prox" aria-label="Próxima imagem">&rsaquo;</button>
+  <p class="leg" id="visor-leg"></p>
 </div>
 <script>
 const URL_API = "https://hadbqjgfqfokutltiqra.supabase.co/rest/v1/fa_status?select=*&order=ordem";
@@ -869,7 +892,64 @@ if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message",
   if (e.data && e.data.tipo === "fila-aviso") mostrarChamada(e.data.titulo, e.data.corpo);
 });
 if (nativo) { try { pref.ligado = !!JSON.parse(nativo.estado()).ligado; guardar(); } catch (x) {} }
-const VERSAO_WEB = "2.3";
+// Tela cheia: tocar em qualquer foto abre a imagem inteira, em alta resolução (pasta fotos/g).
+(() => {
+  const visor = document.getElementById("visor"), rolo = document.getElementById("visor-rolo"), img = document.getElementById("visor-img"),
+        leg = document.getElementById("visor-leg"), ant = document.getElementById("visor-ant"), prox = document.getElementById("visor-prox");
+  const SELETOR = ".galeria img, .item .foto img, [data-foto]";
+  let grupo = [], pos = 0, pedido = 0;
+  const nomeDe = el => el.dataset.foto || ((el.getAttribute("src") || "").match(/fotos\/([a-z0-9-]+)\.jpg/) || [])[1];
+  const legendaDe = el => el.alt || ((el.closest(".item, .servico") || el).querySelector("b") || {}).textContent || "";
+  function mostrar(i) {
+    pos = (i + grupo.length) % grupo.length;
+    const el = grupo[pos], nome = nomeDe(el), n = ++pedido, texto = legendaDe(el);
+    visor.classList.remove("zoom"); rolo.scrollTo(0, 0);
+    img.src = "fotos/" + nome + ".jpg";                     // a miniatura aparece na hora
+    const g = new Image();
+    g.onload = () => { if (n === pedido) img.src = g.src; };  // e dá lugar à imagem inteira assim que chega
+    g.src = "fotos/g/" + nome + ".jpg";
+    img.alt = texto;
+    leg.textContent = texto + (grupo.length > 1 ? (texto ? "  ·  " : "") + (pos + 1) + " de " + grupo.length : "");
+    ant.hidden = prox.hidden = grupo.length < 2;
+  }
+  function abrir(el) {
+    grupo = [...(el.closest(".tela") || document).querySelectorAll(SELETOR)].filter(nomeDe);
+    visor.classList.add("aberto"); document.body.style.overflow = "hidden";
+    mostrar(Math.max(0, grupo.indexOf(el)));
+    history.pushState({ visor: 1 }, "");                    // o botão Voltar do celular fecha a imagem
+  }
+  function fechar() { visor.classList.remove("aberto", "zoom"); document.body.style.overflow = ""; pedido++; img.removeAttribute("src"); }
+  const sair = () => { if (history.state && history.state.visor) history.back(); else fechar(); };
+  window.addEventListener("popstate", () => { if (visor.classList.contains("aberto")) fechar(); });
+  document.addEventListener("click", e => {
+    const el = e.target.closest(SELETOR);
+    if (el && !visor.contains(el) && nomeDe(el)) abrir(el);
+  });
+  document.addEventListener("keydown", e => {
+    if (!visor.classList.contains("aberto")) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-foto]")) { e.preventDefault(); abrir(e.target); }
+      return;
+    }
+    if (e.key === "Escape") sair(); else if (e.key === "ArrowRight") mostrar(pos + 1); else if (e.key === "ArrowLeft") mostrar(pos - 1);
+  });
+  document.getElementById("visor-x").addEventListener("click", sair);
+  ant.addEventListener("click", () => mostrar(pos - 1));
+  prox.addEventListener("click", () => mostrar(pos + 1));
+  rolo.addEventListener("click", e => { if (e.target === rolo) sair(); });   // toque fora da imagem fecha
+  img.addEventListener("click", e => {                                         // toque na imagem aproxima e afasta
+    const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    if (visor.classList.toggle("zoom")) { const r2 = img.getBoundingClientRect(); rolo.scrollTo(r2.width * fx - rolo.clientWidth / 2, r2.height * fy - rolo.clientHeight / 2); }
+  });
+  let x0 = 0, y0 = 0;
+  rolo.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  rolo.addEventListener("touchend", e => {
+    if (visor.classList.contains("zoom")) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && grupo.length > 1) mostrar(pos + (dx < 0 ? 1 : -1));   // arrastar para o lado troca
+    else if (dy > 90 && dy > Math.abs(dx) * 1.5) sair();                                                                    // arrastar para baixo fecha
+  }, { passive: true });
+})();
+const VERSAO_WEB = "2.4";
 (() => {
   let app = ""; try { if (nativo && nativo.versao) app = nativo.versao(); } catch (x) {}
   document.getElementById("versao").textContent = "Pop Ducha · " + (nativo ? "aplicativo Android " + (app || "1.2 ou anterior") + " · " : "") + "tela " + VERSAO_WEB;
