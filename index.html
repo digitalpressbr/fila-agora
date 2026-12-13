@@ -352,6 +352,32 @@
   .doc .versao { text-align: left; font-size: 0.76rem; margin-bottom: 10px; }
   .ob { color: var(--cheio); font-style: normal; font-weight: 800; }
   .regras-t { margin: -4px 0 6px; font-size: 0.78rem; font-weight: 700; color: var(--suave); }
+
+  /* tela 2.8: aluguel acompanhado */
+  .al-relogio { text-align: center; padding: 14px 10px; border-radius: 16px; background: var(--fundo); margin: 12px 0; }
+  .al-relogio small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--suave); }
+  .al-relogio b { display: block; font-size: 2.3rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--anil); }
+  .al-relogio span { display: block; font-size: 0.8rem; font-weight: 600; color: var(--suave); margin-top: 6px; }
+  .al-barra { height: 8px; border-radius: 5px; background: var(--linha); overflow: hidden; margin-top: 8px; }
+  .al-barra i { display: block; height: 100%; width: 0; background: var(--livre); }
+  .al-relogio[data-cor="perto"] b { color: #b97800; } .al-relogio[data-cor="perto"] .al-barra i { background: #e8a100; }
+  .al-relogio[data-cor="fim"] b, .al-relogio[data-cor="vencido"] b { color: var(--cheio); }
+  .al-relogio[data-cor="fim"] .al-barra i, .al-relogio[data-cor="vencido"] .al-barra i { background: var(--cheio); }
+  .al-relogio.mini { padding: 8px; margin: 8px 0; } .al-relogio.mini b { font-size: 1.3rem; }
+  .al-faixa { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; border-radius: 14px; padding: 11px 14px; margin: 0 0 12px;
+    background: var(--anil); color: #fff; font: inherit; font-weight: 700; font-size: 0.82rem; text-align: left; cursor: pointer; }
+  .al-faixa[hidden] { display: none; }
+  .al-faixa b { font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: 10px; }
+  .al-faixa[data-cor="perto"] { background: #b97800; } .al-faixa[data-cor="fim"], .al-faixa[data-cor="vencido"] { background: var(--cheio); }
+  .al-onde { font-size: 0.84rem; font-weight: 600; line-height: 1.45; margin: 8px 0 0; overflow-wrap: anywhere; }
+  .al-dono { border-top: 1px solid var(--linha); padding: 12px 0; }
+  .al-dono.cheia { background: #fff5f4; margin: 0 -10px; padding: 12px 10px; border-radius: 12px; border-top: 0; }
+  .al-dono > b { display: block; font-size: 0.92rem; }
+  .al-dono p { margin: 6px 0 0; font-size: 0.82rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; } .al-dono a { color: var(--anil); font-weight: 800; }
+  .al-acoes { display: flex; flex-wrap: wrap; margin: 10px -4px 0; }
+  .al-acoes button { margin: 4px; border: 0; border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 0.78rem; font-weight: 800; background: var(--ceu-claro); color: var(--anil); cursor: pointer; }
+  .al-acoes button.forte { background: var(--anil); color: #fff; } .al-acoes button.perigo { background: var(--cheio); color: #fff; }
+  .al-acoes button:disabled { opacity: 0.5; }
 </style>
 <script>try { if (localStorage.getItem("fila-cliente") || localStorage.getItem("fila-dono")) document.documentElement.classList.add("com-conta"); } catch (x) {}</script>
 </head>
@@ -375,6 +401,7 @@
 
   <main>
     <div class="conta-barra" id="conta-barra" hidden><span id="conta-ola"></span><button type="button" id="abrir-conta">Minha conta</button></div>
+    <button type="button" class="al-faixa" id="al-faixa" hidden></button>
     <section class="tela ativa" id="t-fila">
       <div class="permissoes" id="permissoes" hidden>
         <h3>Libere os avisos</h3>
@@ -439,10 +466,12 @@
     <section class="tela" id="t-locacao">
       <h2>Pop Locações</h2>
       <p class="nota">Aluguel de carretinhas e de mini caçambas. Av. Afonso Pena, 260, Itumbiara, anexo ao Pop Ducha.</p>
+      <div id="meus-alugueis"></div>
       <div class="prazos"><div><b>24 h</b>diária</div><div><b>6 h</b>meio período</div><div><b>2 h</b>locação rápida</div></div>
       <p class="nota">Aberto todos os dias, inclusive nos fins de semana e feriados.</p>
       <div id="carretas"></div>
-      <a class="botao" href="https://wa.me/5564999921200?text=Ol%C3%A1!%20Vi%20no%20aplicativo%20do%20Pop%20Ducha%20e%20quero%20reservar." target="_blank" rel="noopener" style="text-decoration:none">Reservar pelo WhatsApp</a>
+      <button type="button" class="botao" id="al-novo">Pedir aluguel pelo aplicativo</button>
+      <a class="botao claro" href="https://wa.me/5564999921200?text=Ol%C3%A1!%20Vi%20no%20aplicativo%20do%20Pop%20Ducha%20e%20quero%20reservar." target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Reservar pelo WhatsApp</a>
       <p class="nota" style="margin-top:12px;text-align:center">(64) 99992-1200</p>
       <h2>Como funciona a mini caçamba</h2>
       <div class="galeria">
@@ -470,6 +499,7 @@
         <p class="erro" id="dono-erro"></p>
         <button class="botao" id="dono-entrar" style="margin-top:0">Entrar</button>
       </div>
+      <div id="dono-alugueis"></div>
       <div id="dono-clientes"></div>
       <div id="dono-horario"></div>
       <div id="dono-painel"></div>
@@ -637,6 +667,52 @@
       <p class="erro" id="m-excluir-erro" role="alert"></p>
       <button type="button" class="botao perigo" id="m-excluir-ok">Excluir de vez</button>
     </div>
+  </div>
+</div>
+
+<div class="folha" id="folha-aluguel" hidden>
+  <div class="cx">
+    <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
+    <h2>Pedir aluguel</h2>
+    <p class="sub2">O Pop Locações confirma o pedido e o valor pelo WhatsApp.</p>
+    <form id="f-aluguel" novalidate>
+      <p class="sec" style="margin-top:4px">O que você quer alugar? <i class="ob">*</i></p>
+      <div class="escolha quatro" id="al-item" role="radiogroup" aria-label="O que você quer alugar">
+        <label><input type="radio" name="al-item" value="cacamba"><span>Mini caçamba</span></label>
+        <label><input type="radio" name="al-item" value="cargo20"><span>Carretinha Cargo 2,0 m</span></label>
+        <label><input type="radio" name="al-item" value="cargo25"><span>Carretinha Cargo 2,5 m</span></label>
+        <label><input type="radio" name="al-item" value="motos"><span>Carretinha 3 Motos</span></label>
+        <label><input type="radio" name="al-item" value="guincho"><span>Carretinha Guincho</span></label>
+        <label><input type="radio" name="al-item" value="bau"><span>Carretinha Baú</span></label>
+      </div>
+      <p class="sec">Por quanto tempo? <i class="ob">*</i></p>
+      <div class="escolha" id="al-prazo" role="radiogroup" aria-label="Prazo do aluguel">
+        <label><input type="radio" name="al-prazo" value="2"><span>2 h</span></label>
+        <label><input type="radio" name="al-prazo" value="6"><span>6 h</span></label>
+        <label><input type="radio" name="al-prazo" value="24"><span>24 h</span></label>
+      </div>
+      <div id="al-endereco" hidden>
+        <p class="sec">Onde entregar a caçamba</p>
+        <label class="campo">CEP <i class="ob">*</i><input id="r-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><small id="r-cep-nota"></small></label>
+        <div id="r-end" hidden>
+          <label class="campo">Rua <i class="ob">*</i><input id="r-rua" autocomplete="address-line1" maxlength="160"></label>
+          <div class="duas n">
+            <label class="campo">Número <i class="ob">*</i><input id="r-num" maxlength="15"></label>
+            <label class="campo">Complemento (opcional)<input id="r-comp" maxlength="80"></label>
+          </div>
+          <label class="campo">Bairro <i class="ob">*</i><input id="r-bairro" maxlength="100"></label>
+          <div class="duas c">
+            <label class="campo">Cidade <i class="ob">*</i><input id="r-cidade" maxlength="100"></label>
+            <label class="campo">Estado <i class="ob">*</i><input id="r-uf" maxlength="2" autocapitalize="characters"></label>
+          </div>
+          <label class="campo">Ponto de referência (opcional)<input id="r-ref" maxlength="120"></label>
+        </div>
+      </div>
+      <p class="nota" id="al-retira" style="margin:0 0 12px" hidden>A carretinha é retirada na Av. Afonso Pena, 260, Itumbiara.</p>
+      <label class="campo">Observação (opcional)<input id="al-obs" maxlength="200"></label>
+      <p class="erro" id="al-erro" role="alert"></p>
+      <button class="botao" id="al-enviar">Enviar pedido</button>
+    </form>
   </div>
 </div>
 
@@ -1157,7 +1233,7 @@ if (nativo) { try { pref.ligado = !!JSON.parse(nativo.estado()).ligado; guardar(
     else if (dy > 90 && dy > Math.abs(dx) * 1.5) sair();                                                                    // arrastar para baixo fecha
   }, { passive: true });
 })();
-const VERSAO_WEB = "2.7";
+const VERSAO_WEB = "2.8";
 (() => {
   let app = ""; try { if (nativo && nativo.versao) app = nativo.versao(); } catch (x) {}
   document.getElementById("versao").textContent = "Pop Ducha · " + (nativo ? "aplicativo Android " + (app || "1.2 ou anterior") + " · " : "") + "tela " + VERSAO_WEB;
@@ -1184,7 +1260,7 @@ function abrirDono() {
   if (senhaDono) carregarDono(); else prepararEntrada();
 }
 async function prepararEntrada() {
-  $d("dono-painel").innerHTML = ""; $d("dono-horario").innerHTML = ""; $d("dono-clientes").innerHTML = ""; $d("dono-entrada").hidden = false; $d("dono-sair").hidden = true; $d("dono-erro").textContent = "";
+  $d("dono-painel").innerHTML = ""; $d("dono-horario").innerHTML = ""; $d("dono-clientes").innerHTML = ""; $d("dono-alugueis").innerHTML = ""; $d("dono-entrada").hidden = false; $d("dono-sair").hidden = true; $d("dono-erro").textContent = "";
   let e = {}; try { e = await (await rpc("fa_admin_estado", {})).json(); } catch (x) {}
   const criar = (!!conviteDono || e.primeiro_livre) && e.convite_aberto && !e.tem_senha;
   $d("dono-c2").hidden = !criar;
@@ -1278,7 +1354,7 @@ async function carregarDono() {
         u.ultimos.map(x => `<tr><td>${x.quando}</td><td>${x.descricao || "Veículo"}</td><td class="num">${x.segundos != null ? minutos(x.segundos) : "na fila"}</td></tr>`).join("")}</tbody></table>`
         : '<p class="nota" style="margin:4px 0 0">Nenhum veículo registrado ainda.</p>'}
     </div>`).join("");
-  carregarClientes();
+  carregarAlugueisDono(); carregarClientes();
   clearInterval(relogioDono);
   relogioDono = setInterval(() => { if (!document.hidden && $d("t-dono").classList.contains("ativa")) carregarDono(); }, 60000);
 }
@@ -1321,7 +1397,7 @@ pintarModo();
 // Puxar a tela para baixo atualiza o aplicativo (busca a versão mais nova no servidor).
 (() => {
   const faixa = $d("puxar"); let y0 = null, puxado = 0;
-  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-doc").hidden && $d("folha-aceite").hidden && document.documentElement.classList.contains("com-conta");
+  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-doc").hidden && $d("folha-aceite").hidden && $d("folha-aluguel").hidden && document.documentElement.classList.contains("com-conta");
   addEventListener("touchstart", e => { y0 = livre() ? e.touches[0].clientY : null; puxado = 0; }, { passive: true });
   addEventListener("touchmove", e => {
     if (y0 == null) return;
@@ -1361,6 +1437,7 @@ const MSG_CAMPO = {
   complemento: "O complemento ficou longo demais.", bairro: "Confira o bairro.", cidade: "Digite a cidade.", uf: "Digite a sigla do estado, com 2 letras.",
   senha: "A senha deve ter no mínimo 8 caracteres, com letra, número e caractere especial (como @ # $ !).", senha2: "As duas senhas não são iguais.", aceite: "Marque que leu e concorda com os Termos de Uso e a Política de Privacidade.", interesse: "Escolha o que você usa no Pop Ducha.",
   placa: "Confira a placa: 3 letras e 4 caracteres, como ABC1D23 ou ABC1234.", tipo: "Escolha o tipo do veículo.", modelo: "Digite a marca e o modelo.", cor: "A cor ficou longa demais.",
+  item: "Escolha o que você quer alugar.", prazo: "Escolha por quanto tempo.", referencia: "O ponto de referência ficou longo demais.", obs: "A observação ficou longa demais.",
 };
 const ID_CAMPO = { whatsapp: "zap", nascimento: "nasc", idade: "nasc", profissao: "prof", logradouro: "rua", numero: "num", complemento: "comp" };
 function msgCli(r) {
@@ -1513,11 +1590,11 @@ function guardarCli(token, perfil) {
 function entrouCli(r, aviso) {
   guardarCli(r.token, r.perfil); portaoForcado = false;
   document.querySelectorAll("#portao input[type=password], #k-codigo").forEach(i => { i.value = ""; });
-  pintarPortao(); irPara("t-fila"); if (window.marcarAparelho) marcarAparelho(true);
+  pintarPortao(); irPara("t-fila"); if (window.marcarAparelho) marcarAparelho(true); carregarAlugueis();
   toque(aviso + " Olá, " + r.perfil.nome.split(" ")[0] + "!");
 }
 function sairCli(vista) {
-  tokenCli = ""; perfilCli = null;
+  tokenCli = ""; perfilCli = null; alugueis = []; pintarAlugueis();
   try { localStorage.removeItem("fila-cliente"); localStorage.removeItem("fila-cliente-perfil"); } catch (x) {}
   $d("folha-conta").hidden = true; portaoForcado = false; pintarPortao(); vistaCli(vista || "pc-entrar");
 }
@@ -1857,6 +1934,198 @@ async function carregarClientes() {
   }
   pintarNumerosClientes(); pintarListaClientes();
 }
+
+// ---- tela 2.8: aluguel acompanhado (prazo contando, aviso antes de vencer, caçamba cheia) ----
+const ZAP_ALUGUEL = "5564999921200";
+var alugueis = [], alugueisDono = [], desvioRelogio = 0, avisosAl = null;
+const abertoAl = a => a.status === "pedido" || a.status === "ativo";
+const enderecoAl = e => e.logradouro + ", " + e.numero + (e.complemento ? ", " + e.complemento : "") + ", " + e.bairro + ", " + e.cidade + "/" + e.uf;
+const mapaAl = e => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.logradouro + ", " + e.numero + ", " + e.bairro + ", " + e.cidade + " - " + e.uf);
+const zapAl = texto => "https://wa.me/" + ZAP_ALUGUEL + "?text=" + encodeURIComponent(texto);
+const horaAl = iso => new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const corAl = falta => falta < 0 ? "vencido" : falta <= 30 * 60000 ? "fim" : falta <= 60 * 60000 ? "perto" : "ok";
+function relogioTexto(ms) {
+  const s = Math.floor(Math.abs(ms) / 1000), dois = n => String(n).padStart(2, "0");
+  return dois(Math.floor(s / 3600)) + ":" + dois(Math.floor(s % 3600 / 60)) + ":" + dois(s % 60);
+}
+// Mensagens que saem pelo WhatsApp do próprio cliente para o número do aluguel.
+function linhasEndereco(a) {
+  if (!a.endereco) return [];
+  const l = ["Endereço: " + enderecoAl(a.endereco)];
+  if (a.endereco.referencia) l.push("Referência: " + a.endereco.referencia);
+  l.push("Mapa: " + mapaAl(a.endereco)); return l;
+}
+const textoPedido = a => ["*Pedido de aluguel pelo aplicativo Pop Ducha*", "Pedido nº " + a.id, "Cliente: " + perfilCli.nome, "Item: " + a.item, "Prazo: " + a.prazo_h + " h"]
+  .concat(linhasEndereco(a), a.obs ? ["Obs.: " + a.obs] : []).join("\n");
+const textoCheia = a => ["*CAÇAMBA CHEIA: retirar o entulho*", "Cliente: " + perfilCli.nome].concat(linhasEndereco(a), ["Pedido nº " + a.id]).join("\n");
+const textoPrazo = a => ["*Quero mais prazo no aluguel*", "Cliente: " + perfilCli.nome, "Item: " + a.item, "Pedido nº " + a.id].join("\n");
+
+function cartaoAluguel(a) {
+  const cac = a.tipo === "cacamba", link = (texto, classe, nome, extra) =>
+    `<a class="botao ${classe}" style="text-decoration:none;text-align:center" href="${escH(zapAl(texto))}" target="_blank" rel="noopener"${extra || ""}>${nome}</a>`;
+  let corpo;
+  if (a.status === "pedido") corpo = `<p style="margin:10px 0 4px"><span class="tag breve">${cac ? "Aguardando a entrega" : "Aguardando a retirada na loja"}</span></p>
+    ${link(textoPedido(a), "", "Confirmar pelo WhatsApp")}
+    <button type="button" class="botao claro" data-al="iniciar" data-id="${a.id}">${cac ? "A caçamba chegou: começar a contar" : "Peguei a carretinha: começar a contar"}</button>
+    <button type="button" class="link meio perigo" data-al="cancelar" data-id="${a.id}">Cancelar o pedido</button>`;
+  else corpo = `<div class="al-relogio" data-fim="${escH(a.fim)}" data-inicio="${escH(a.inicio)}"><small>Tempo restante</small><b>--:--:--</b><div class="al-barra"><i></i></div><span>Vence em ${horaAl(a.fim)}</span></div>
+    ${cac ? link(textoCheia(a), "perigo", a.cheia_em ? "Avisar de novo que a caçamba está cheia" : "Caçamba cheia: pedir a retirada", ` data-al="cheia" data-id="${a.id}"`) : ""}
+    ${cac && a.cheia_em ? `<p class="nota" style="margin:10px 0 4px">Retirada pedida em ${horaAl(a.cheia_em)}.</p>` : ""}
+    ${link(textoPrazo(a), "claro", "Pedir mais prazo")}`;
+  return `<div class="cartao"><div class="nome">${escH(a.item)}</div><div class="quando">Pedido nº ${a.id} · prazo de ${a.prazo_h} h</div>
+    ${a.endereco ? `<p class="al-onde">${escH(enderecoAl(a.endereco))}${a.endereco.referencia ? " · ref.: " + escH(a.endereco.referencia) : ""}</p>` : ""}${corpo}</div>`;
+}
+function pintarAlugueis() {
+  const abertos = (alugueis || []).filter(abertoAl);
+  $d("meus-alugueis").innerHTML = tokenCli && perfilCli && abertos.length ? '<p class="sec" style="margin-top:6px">Meu aluguel</p>' + abertos.map(cartaoAluguel).join("") : "";
+  tiqueAluguel();
+}
+function receberAlugueis(r) { alugueis = r.alugueis || []; desvioRelogio = Date.parse(r.agora) - Date.now(); pintarAlugueis(); }
+async function carregarAlugueis() {
+  if (!tokenCli) { alugueis = []; pintarAlugueis(); return; }
+  const r = await rpcCli("fa_cli_alugueis", { p_token: tokenCli });
+  if (r && r.ok === true) receberAlugueis(r);
+}
+
+// Aviso 1 hora antes, 30 minutos antes e no vencimento. Cada aviso sai uma vez só por prazo (se o prazo for renovado, avisa de novo).
+function avisarPrazo(a, falta) {
+  if (!avisosAl) { avisosAl = {}; try { avisosAl = JSON.parse(localStorage.getItem("fila-aluguel-avisos") || "{}") || {}; } catch (x) {} }
+  const etapa = falta <= 0 ? 0 : falta <= 30 * 60000 ? 30 : falta <= 60 * 60000 ? 60 : null, chave = a.id + "|" + a.fim;
+  if (etapa === null || (chave in avisosAl && avisosAl[chave] <= etapa)) return;
+  if (Object.keys(avisosAl).length > 20) avisosAl = {};
+  avisosAl[chave] = etapa; try { localStorage.setItem("fila-aluguel-avisos", JSON.stringify(avisosAl)); } catch (x) {}
+  const texto = a.item + ": " + (etapa === 60 ? "falta 1 hora para vencer o aluguel." : etapa === 30 ? "faltam 30 minutos para vencer o aluguel." : "o prazo do aluguel venceu.");
+  toque(texto);
+  try { if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } catch (x) {}
+  try { if ("Notification" in window && Notification.permission === "granted" && navigator.serviceWorker)
+    navigator.serviceWorker.ready.then(reg => reg.showNotification("Pop Ducha · aluguel", { body: texto, icon: "icone-192.png", tag: "aluguel-" + a.id })).catch(() => {}); } catch (x) {}
+}
+function tiqueAluguel() {
+  const agora = Date.now() + desvioRelogio;
+  document.querySelectorAll(".al-relogio").forEach(el => {
+    const fim = Date.parse(el.dataset.fim), ini = Date.parse(el.dataset.inicio), falta = fim - agora;
+    el.dataset.cor = corAl(falta);
+    el.querySelector("small").textContent = falta >= 0 ? "Tempo restante" : "Prazo vencido há";
+    el.querySelector("b").textContent = relogioTexto(falta);
+    el.querySelector("i").style.width = Math.max(0, Math.min(100, (agora - ini) / (fim - ini) * 100)) + "%";
+  });
+  const faixa = $d("al-faixa"), ativos = tokenCli ? (alugueis || []).filter(a => a.status === "ativo").sort((a, b) => Date.parse(a.fim) - Date.parse(b.fim)) : [];
+  faixa.hidden = !ativos.length;
+  if (ativos.length) {
+    const a = ativos[0], falta = Date.parse(a.fim) - agora;
+    faixa.dataset.cor = corAl(falta);
+    faixa.innerHTML = `<span>${escH(a.item)}${a.cheia_em ? " · retirada pedida" : ""}</span><b>${falta >= 0 ? "faltam " : "vencido há "}${relogioTexto(falta)}</b>`;
+  }
+  for (const a of ativos) avisarPrazo(a, Date.parse(a.fim) - agora);
+}
+$d("al-faixa").addEventListener("click", () => irPara("t-locacao"));
+
+// Pedido de aluguel.
+const marcadoAl = nome => (document.querySelector('input[name="' + nome + '"]:checked') || {}).value || "";
+function acusarAl(campo) {
+  const id = { item: "al-item", prazo: "al-prazo", obs: "al-obs", referencia: "r-ref" }[campo] || "r-" + (ID_CAMPO[campo] || campo), el = $d(id);
+  $d("al-erro").textContent = MSG_CAMPO[campo] || "Confira os dados.";
+  if (!el) return;
+  if (id.indexOf("r-") === 0 && id !== "r-cep") $d("r-end").hidden = false;
+  const cx = el.closest(".campo, .escolha"); if (cx) cx.classList.add("ruim");
+  if (el.tagName === "INPUT") el.focus(); else el.scrollIntoView({ block: "center" });
+}
+$d("al-novo").addEventListener("click", () => {
+  if (!tokenCli || !perfilCli) { toque("Entre com o seu cadastro de cliente para pedir pelo aplicativo."); return; }
+  const p = perfilCli; $d("f-aluguel").reset(); $d("al-erro").textContent = ""; limparRuim($d("f-aluguel"));
+  $d("al-endereco").hidden = true; $d("al-retira").hidden = true;
+  $d("r-cep").value = MASCARA.cep(p.cep || ""); $d("r-rua").value = p.logradouro || ""; $d("r-num").value = p.numero || ""; $d("r-comp").value = p.complemento || "";
+  $d("r-bairro").value = p.bairro || ""; $d("r-cidade").value = p.cidade || ""; $d("r-uf").value = p.uf || ""; $d("r-ref").value = "";
+  cepLido.r = p.cep || ""; $d("r-end").hidden = !p.cep; $d("r-cep-nota").className = "";
+  $d("r-cep-nota").textContent = "É o endereço do seu cadastro. Para entregar em outro lugar, troque o CEP.";
+  $d("folha-aluguel").hidden = false; $d("folha-aluguel").firstElementChild.scrollTop = 0;
+});
+$d("al-item").addEventListener("change", () => { const item = marcadoAl("al-item"); $d("al-endereco").hidden = item !== "cacamba"; $d("al-retira").hidden = !item || item === "cacamba"; });
+$d("r-cep").addEventListener("input", e => { e.target.value = MASCARA.cep(e.target.value); buscarCep("r"); });
+$d("r-uf").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^A-Za-z]/g, "").toUpperCase(); });
+for (const ev of ["input", "change"]) $d("f-aluguel").addEventListener(ev, e => { const c = e.target.closest(".campo, .escolha"); if (c) c.classList.remove("ruim"); });
+$d("folha-aluguel").addEventListener("click", e => { if (e.target === $d("folha-aluguel") || e.target.closest("[data-fechar]")) $d("folha-aluguel").hidden = true; });
+$d("f-aluguel").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("al-erro"), b = $d("al-enviar"), v = id => $d(id).value.trim(); erro.textContent = ""; limparRuim($d("f-aluguel"));
+  const d = { item: marcadoAl("al-item"), prazo_h: marcadoAl("al-prazo"), obs: v("al-obs") };
+  if (!d.item) return acusarAl("item");
+  if (!d.prazo_h) return acusarAl("prazo");
+  if (d.item === "cacamba") {
+    const en = { cep: digitos(v("r-cep")), logradouro: v("r-rua"), numero: v("r-num"), complemento: v("r-comp"), bairro: v("r-bairro"), cidade: v("r-cidade"), uf: v("r-uf").toUpperCase(), referencia: v("r-ref") };
+    const ruim = en.cep.length !== 8 ? "cep" : en.logradouro.length < 2 ? "logradouro" : !en.numero ? "numero" : en.bairro.length < 2 ? "bairro" : en.cidade.length < 2 ? "cidade" : !/^[A-Z]{2}$/.test(en.uf) ? "uf" : "";
+    if (ruim) return acusarAl(ruim);
+    d.endereco = en;
+  }
+  ocupar(b, "Enviando…");
+  const r = await rpcCli("fa_cli_aluguel_pedir", { p_token: tokenCli, p: d });
+  soltar(b);
+  if (r && r.ok === true) { receberAlugueis(r); $d("folha-aluguel").hidden = true; irPara("t-locacao"); toque("Pedido enviado. Confirme pelo WhatsApp."); return; }
+  if (r && r.motivo === "sessao") { $d("folha-aluguel").hidden = true; return sairCli(); }
+  if (r && r.motivo === "campo") return acusarAl(r.campo);
+  erro.textContent = r && r.motivo === "limite_alugueis" ? "Você já tem pedidos demais em andamento. Fale com o Pop Locações pelo WhatsApp." : msgCli(r);
+});
+$d("meus-alugueis").addEventListener("click", async e => {
+  const b = e.target.closest("[data-al]"); if (!b) return;
+  const id = +b.dataset.id, acao = b.dataset.al;
+  if (acao === "cheia") {                       // o próprio toque abre o WhatsApp com a mensagem pronta; aqui fica o registro que o dono vê no painel
+    rpcCli("fa_cli_aluguel_acao", { p_token: tokenCli, p_id: id, p_acao: "cheia" }).then(r => { if (r && r.alugueis) receberAlugueis(r); });
+    toque("Retirada pedida. Envie a mensagem que abriu no WhatsApp."); return;
+  }
+  if (acao === "cancelar" && b.dataset.certo !== "1") { b.dataset.certo = "1"; b.textContent = "Toque de novo para cancelar"; return; }
+  b.disabled = true;
+  const r = await rpcCli("fa_cli_aluguel_acao", { p_token: tokenCli, p_id: id, p_acao: acao });
+  if (r && r.alugueis) receberAlugueis(r);
+  if (r && r.ok === true) return toque(acao === "iniciar" ? "Prazo contando." : "Pedido cancelado.");
+  if (r && r.motivo === "sessao") return sairCli();
+  b.disabled = false; toque(r && r.motivo === "estado" ? "Este aluguel já foi atualizado." : msgCli(r));
+});
+
+// Painel do dono: aluguéis em andamento, caçamba cheia em destaque.
+function linhaAluguelDono(a) {
+  const e = a.endereco, zap = digitos(a.whatsapp), botoes = [];
+  if (a.status === "pedido") botoes.push(["iniciar", "Entreguei: começar a contar", "forte"], ["cancelar", "Cancelar", "perigo"]);
+  else { if (a.cheia_em) botoes.push(["esvaziada", "Entulho retirado", "forte"]);
+    botoes.push(["mais:2", "+ 2 h", ""], ["mais:6", "+ 6 h", ""], ["mais:24", "+ 24 h", ""], ["encerrar", "Encerrar", "perigo"]); }
+  return `<div class="al-dono${a.cheia_em ? " cheia" : ""}"><b>${escH(a.item)} · ${escH(a.nome)}</b>
+    ${a.cheia_em ? `<p><span class="tag nao">CAÇAMBA CHEIA desde ${horaAl(a.cheia_em)}</span></p>` : ""}
+    ${a.status === "pedido" ? `<p><span class="tag breve">Pedido novo · ${a.prazo_h} h · feito em ${horaAl(a.criado_em)}</span></p>`
+      : `<div class="al-relogio mini" data-fim="${escH(a.fim)}" data-inicio="${escH(a.inicio)}"><small></small><b>--:--:--</b><div class="al-barra"><i></i></div><span>Vence em ${horaAl(a.fim)} · prazo de ${a.prazo_h} h</span></div>`}
+    <p>${e ? escH(enderecoAl(e)) + (e.referencia ? " · ref.: " + escH(e.referencia) : "") + ` · <a href="${escH(mapaAl(e))}" target="_blank" rel="noopener">Ver no mapa</a>` : "Retira na loja"}<br>
+      <a href="https://wa.me/55${escH(zap)}" target="_blank" rel="noopener">WhatsApp ${escH(MASCARA.zap(zap))}</a> · pedido nº ${a.id}${a.obs ? "<br>Obs.: " + escH(a.obs) : ""}</p>
+    <div class="al-acoes">${botoes.map(x => `<button type="button" class="${x[2]}" data-ad="${x[0]}" data-id="${a.id}">${x[1]}</button>`).join("")}</div></div>`;
+}
+function pintarAlugueisDono() {
+  const agora = Date.now() + desvioRelogio, abertos = alugueisDono.filter(abertoAl), fim = a => a.fim ? Date.parse(a.fim) : Infinity;
+  abertos.sort((a, b) => (b.cheia_em ? 1 : 0) - (a.cheia_em ? 1 : 0) || fim(a) - fim(b));
+  const conta = f => abertos.filter(f).length;
+  $d("dono-alugueis").innerHTML = `<div class="cartao"><div class="nome">Aluguéis</div>
+    <div class="kpis"><div class="kpi forte"><span>Contando</span><b>${conta(a => a.status === "ativo")}</b></div><div class="kpi"><span>Pedidos novos</span><b>${conta(a => a.status === "pedido")}</b></div>
+      <div class="kpi"><span>Caçamba cheia</span><b>${conta(a => a.cheia_em)}</b></div><div class="kpi"><span>Vencidos</span><b>${conta(a => a.status === "ativo" && fim(a) < agora)}</b></div></div>
+    ${abertos.length ? abertos.map(linhaAluguelDono).join("") : '<p class="nota" style="margin:12px 0 0">Nenhum aluguel em andamento.</p>'}
+    <div class="quando">${tantos(alugueisDono.length - abertos.length, "aluguel encerrado ou cancelado", "aluguéis encerrados ou cancelados")} nos últimos 7 dias.</div></div>`;
+  tiqueAluguel();
+}
+function receberAlugueisDono(r) { alugueisDono = r.alugueis || []; desvioRelogio = Date.parse(r.agora) - Date.now(); pintarAlugueisDono(); }
+async function carregarAlugueisDono() {
+  const r = await rpc("fa_painel_alugueis", { p_senha: senhaDono }).catch(() => null);
+  if (r && r.ok) receberAlugueisDono(await r.json());
+}
+$d("dono-alugueis").addEventListener("click", async e => {
+  const b = e.target.closest("[data-ad]"); if (!b) return;
+  const partes = b.dataset.ad.split(":"), acao = partes[0];
+  if ((acao === "encerrar" || acao === "cancelar") && b.dataset.certo !== "1") { b.dataset.certo = "1"; b.textContent = "Toque de novo para confirmar"; return; }
+  b.disabled = true;
+  const r = await rpc("fa_painel_aluguel_acao", { p_senha: senhaDono, p_id: +b.dataset.id, p_acao: acao, p_horas: partes[1] ? +partes[1] : null }).catch(() => null);
+  if (!r || !r.ok) { b.disabled = false; toque("Não deu certo agora. Tente de novo."); return; }
+  const j = await r.json(); receberAlugueisDono(j); toque(j.ok ? "Aluguel atualizado." : "Este aluguel já tinha mudado.");
+});
+
+setInterval(tiqueAluguel, 1000);
+setInterval(() => { if (tokenCli && document.visibilityState === "visible" && (alugueis || []).some(abertoAl)) carregarAlugueis(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tokenCli) carregarAlugueis(); });
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.tela === "t-locacao" && tokenCli) carregarAlugueis(); });
+if (tokenCli) carregarAlugueis();
 
 if (pendenteCli && !tokenCli) irCodigo(pendenteCli, "cadastro", 0);
 pintarPortao();
