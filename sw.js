@@ -1,4 +1,4 @@
-// Fila Agora: serviço em segundo plano. Permite instalar o aplicativo e receber aviso de vaga com ele fechado.
+// Pop Ducha: serviço em segundo plano. Permite instalar o aplicativo e receber aviso de vaga com ele fechado.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => { e.respondWith(fetch(e.request)); });
@@ -6,7 +6,7 @@ self.addEventListener("fetch", e => { e.respondWith(fetch(e.request)); });
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { corpo: e.data ? e.data.text() : "" }; }
-  const titulo = d.titulo || "Fila Agora";
+  const titulo = d.titulo || "Pop Ducha";
   e.waitUntil((async () => {
     const abertas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const visivel = abertas.find(c => c.visibilityState === "visible");

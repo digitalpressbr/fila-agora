@@ -1,13 +1,13 @@
 {
- "name": "Onda Azul · Fila Agora",
- "short_name": "Fila Agora",
- "description": "Veja a fila do lava-rápido antes de sair de casa.",
+ "name": "Pop Ducha",
+ "short_name": "Pop Ducha",
+ "description": "Veja a fila do Pop Ducha antes de sair de casa.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#23288f",
- "theme_color": "#23288f",
+ "background_color": "#0c264b",
+ "theme_color": "#0c264b",
  "lang": "pt-BR",
  "icons": [
   {
