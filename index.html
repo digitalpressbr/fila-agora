@@ -320,6 +320,36 @@
   .conta-barra[hidden] { display: none; }
   .conta-barra button { border: 0; border-radius: 12px; padding: 9px 14px; min-height: 40px; font: inherit; font-weight: 800; font-size: 0.78rem; background: var(--ceu-claro); color: var(--anil); cursor: pointer; }
   .priv p { font-size: 0.88rem; font-weight: 500; line-height: 1.5; margin: 0 0 12px; } .priv b { font-weight: 800; }
+
+  /* tela 2.6: escolhas, veículos, documentos e gestão de clientes */
+  .escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .escolha.quatro { grid-template-columns: repeat(2, 1fr); }
+  .escolha label { position: relative; display: block; }
+  .escolha input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .escolha span { display: grid; place-items: center; min-height: 48px; padding: 8px 6px; border-radius: 14px; border: 1px solid var(--linha); background: var(--branco);
+    font-size: 0.84rem; font-weight: 700; color: var(--suave); text-align: center; }
+  .escolha input:checked + span { background: var(--anil); border-color: var(--anil); color: #fff; }
+  .escolha input:focus-visible + span { outline: 3px solid var(--ceu); outline-offset: 1px; }
+  .escolha.ruim span { border-color: var(--cheio); background: #fff5f4; }
+  .veic { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 14px; margin-bottom: 8px; }
+  .veic div { flex: 1; min-width: 0; } .veic b { display: block; font-size: 0.9rem; overflow-wrap: anywhere; }
+  .veic small { color: var(--suave); font-size: 0.76rem; font-weight: 600; }
+  .placa { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-weight: 800; font-size: 0.84rem; letter-spacing: 0.06em; padding: 4px 8px;
+    border: 2px solid var(--anil); border-radius: 8px; background: #fff; color: var(--anil); white-space: nowrap; }
+  .fatia { display: grid; grid-template-columns: 36% 1fr 2.4em 2.8em; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; margin: 7px 0; }
+  .fatia span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fatia div { height: 10px; border-radius: 6px; background: var(--fundo); overflow: hidden; }
+  .fatia i { display: block; height: 100%; background: var(--ceu); border-radius: 6px; }
+  .fatia b { text-align: right; } .fatia em { font-style: normal; color: var(--suave); font-weight: 600; font-size: 0.74rem; text-align: right; }
+  .cli { border-top: 1px solid var(--linha); padding: 11px 2px; }
+  .cli summary { cursor: pointer; list-style: none; } .cli summary::-webkit-details-marker { display: none; }
+  .cli summary b { display: block; font-size: 0.92rem; } .cli summary span { font-size: 0.76rem; color: var(--suave); font-weight: 600; }
+  .cli p { font-size: 0.82rem; font-weight: 600; line-height: 1.65; margin: 8px 0 0; overflow-wrap: anywhere; } .cli a { color: var(--anil); font-weight: 800; }
+  .doc h2 { font-size: 0.92rem; margin: 16px 0 6px; }
+  .doc p, .doc li, .doc td, .doc th { font-size: 0.8rem; line-height: 1.5; font-weight: 500; }
+  .doc p { margin: 0 0 9px; } .doc ul, .doc ol { padding-left: 18px; margin: 0 0 10px; } .doc a { color: var(--anil); font-weight: 700; }
+  .doc table { width: 100%; border-collapse: collapse; margin-bottom: 10px; } .doc td, .doc th { border: 1px solid var(--linha); padding: 6px; text-align: left; vertical-align: top; }
+  .doc .versao { text-align: left; font-size: 0.76rem; margin-bottom: 10px; }
 </style>
 <script>try { if (localStorage.getItem("fila-cliente") || localStorage.getItem("fila-dono")) document.documentElement.classList.add("com-conta"); } catch (x) {}</script>
 </head>
@@ -438,6 +468,7 @@
         <p class="erro" id="dono-erro"></p>
         <button class="botao" id="dono-entrar" style="margin-top:0">Entrar</button>
       </div>
+      <div id="dono-clientes"></div>
       <div id="dono-horario"></div>
       <div id="dono-painel"></div>
     </section>
@@ -505,7 +536,8 @@
         <ul class="regras" data-de="c-senha"><li data-r="tam">8 caracteres ou mais</li><li data-r="letra">uma letra</li><li data-r="num">um número</li></ul>
         <label class="campo">Repita a senha<input type="password" id="c-senha2" autocomplete="new-password" maxlength="72"></label>
         <label class="aceite"><input type="checkbox" data-ver="c-senha,c-senha2"><span>Mostrar a senha</span></label>
-        <label class="aceite" id="c-aceite-cx"><input type="checkbox" id="c-aceite"><span>Li e aceito o <button type="button" class="link miudo" data-abrir="folha-priv">aviso de privacidade</button>.</span></label>
+        <label class="aceite"><input type="checkbox" id="c-novidades"><span>Quero receber novidades e promoções do Pop Ducha por WhatsApp e e-mail (opcional).</span></label>
+        <label class="aceite" id="c-aceite-cx"><input type="checkbox" id="c-aceite"><span>Li e concordo com os <button type="button" class="link miudo" data-doc="termos">Termos de Uso</button> e a <button type="button" class="link miudo" data-doc="privacidade">Política de Privacidade</button>.</span></label>
         <p class="erro" id="c-erro" role="alert"></p>
         <button class="botao" id="c-enviar">Criar cadastro</button>
       </form>
@@ -566,14 +598,35 @@
     <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
     <h2>Minha conta</h2>
     <p class="sub2" id="m-email"></p>
+    <p class="sec" style="margin-top:4px">Meus veículos</p>
+    <div id="v-lista"></div>
+    <p class="nota" id="v-cheio" style="margin:0 0 10px" hidden>Limite de 4 veículos. Para trocar, exclua um.</p>
+    <button type="button" class="botao claro" id="v-novo">Cadastrar veículo</button>
+    <form id="f-veiculo" novalidate hidden>
+      <label class="campo">Placa<input id="v-placa" maxlength="7" autocapitalize="characters" autocomplete="off" placeholder="ABC1D23"></label>
+      <div class="escolha quatro" id="v-tipo" role="radiogroup" aria-label="Tipo do veículo">
+        <label><input type="radio" name="v-tipo" value="compacto"><span>Carro</span></label>
+        <label><input type="radio" name="v-tipo" value="suv"><span>SUV</span></label>
+        <label><input type="radio" name="v-tipo" value="caminhonete"><span>Caminhonete</span></label>
+        <label><input type="radio" name="v-tipo" value="moto"><span>Moto</span></label>
+      </div>
+      <label class="campo">Marca e modelo<input id="v-modelo" maxlength="60" placeholder="Fiat Strada" autocapitalize="words"></label>
+      <label class="campo">Cor (opcional)<input id="v-cor" maxlength="30"></label>
+      <p class="erro" id="v-erro" role="alert"></p>
+      <button class="botao" id="v-salvar">Salvar veículo</button>
+      <button type="button" class="link meio" id="v-cancelar">Cancelar</button>
+    </form>
+    <p class="sec">Meus dados</p>
     <form id="f-conta" novalidate>
       <div id="m-campos"></div>
+      <label class="aceite"><input type="checkbox" id="m-novidades"><span>Quero receber novidades e promoções do Pop Ducha por WhatsApp e e-mail.</span></label>
       <p class="erro" id="m-erro" role="alert"></p>
       <button class="botao" id="m-salvar">Salvar</button>
     </form>
     <button type="button" class="botao claro" id="m-senha">Trocar a senha</button>
     <button type="button" class="botao claro" id="m-sair">Sair da conta</button>
-    <button type="button" class="link meio" data-abrir="folha-priv">Aviso de privacidade</button>
+    <button type="button" class="link meio" data-doc="termos">Termos de Uso</button>
+    <button type="button" class="link meio" data-doc="privacidade">Política de Privacidade</button>
     <button type="button" class="link meio perigo" id="m-excluir">Excluir meu cadastro</button>
     <div id="m-excluir-cx" hidden>
       <p class="nota" style="margin:6px 0 12px">Isso apaga os seus dados do aplicativo e não tem volta. Para confirmar, digite a sua senha.</p>
@@ -584,16 +637,22 @@
   </div>
 </div>
 
-<div class="folha" id="folha-priv" hidden>
-  <div class="cx priv">
+<div class="folha" id="folha-aceite" hidden>
+  <div class="cx">
+    <h2>Atualizamos os termos</h2>
+    <p class="sub2">Para continuar, leia e aceite a versão nova.</p>
+    <p class="nota" style="margin:0 0 14px">Leia os <button type="button" class="link miudo" data-doc="termos">Termos de Uso</button> e a <button type="button" class="link miudo" data-doc="privacidade">Política de Privacidade</button>.</p>
+    <p class="erro" id="ac-erro" role="alert"></p>
+    <button type="button" class="botao" id="ac-ok">Li e concordo</button>
+    <button type="button" class="link meio" id="ac-sair">Sair da conta</button>
+  </div>
+</div>
+
+<div class="folha" id="folha-doc" hidden>
+  <div class="cx">
     <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
-    <h2>Aviso de privacidade</h2>
-    <p class="sub2">Como o Pop Ducha cuida dos seus dados.</p>
-    <p><b>Para que serve.</b> O cadastro identifica você no aplicativo e permite que o Pop Ducha fale com você sobre os serviços.</p>
-    <p><b>O que fica guardado.</b> Nome, WhatsApp, e-mail, data de nascimento, profissão e endereço. A senha fica cifrada e ninguém consegue ler.</p>
-    <p><b>Quem tem acesso.</b> A equipe do Pop Ducha e a Digital Press BR, que desenvolve e mantém o aplicativo. Os dados não são vendidos nem repassados a outras empresas.</p>
-    <p><b>Seus direitos.</b> Em "Minha conta" você vê e corrige os dados e pode excluir o cadastro quando quiser. Ao excluir, os dados são apagados.</p>
-    <p><b>Dúvidas.</b> Fale com o Pop Ducha em qualquer unidade ou pelo Instagram @popducha.</p>
+    <h2 id="doc-titulo"></h2>
+    <div class="doc" id="doc-corpo"></div>
   </div>
 </div>
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
@@ -1095,7 +1154,7 @@ if (nativo) { try { pref.ligado = !!JSON.parse(nativo.estado()).ligado; guardar(
     else if (dy > 90 && dy > Math.abs(dx) * 1.5) sair();                                                                    // arrastar para baixo fecha
   }, { passive: true });
 })();
-const VERSAO_WEB = "2.5";
+const VERSAO_WEB = "2.6";
 (() => {
   let app = ""; try { if (nativo && nativo.versao) app = nativo.versao(); } catch (x) {}
   document.getElementById("versao").textContent = "Pop Ducha · " + (nativo ? "aplicativo Android " + (app || "1.2 ou anterior") + " · " : "") + "tela " + VERSAO_WEB;
@@ -1122,7 +1181,7 @@ function abrirDono() {
   if (senhaDono) carregarDono(); else prepararEntrada();
 }
 async function prepararEntrada() {
-  $d("dono-painel").innerHTML = ""; $d("dono-horario").innerHTML = ""; $d("dono-entrada").hidden = false; $d("dono-sair").hidden = true; $d("dono-erro").textContent = "";
+  $d("dono-painel").innerHTML = ""; $d("dono-horario").innerHTML = ""; $d("dono-clientes").innerHTML = ""; $d("dono-entrada").hidden = false; $d("dono-sair").hidden = true; $d("dono-erro").textContent = "";
   let e = {}; try { e = await (await rpc("fa_admin_estado", {})).json(); } catch (x) {}
   const criar = (!!conviteDono || e.primeiro_livre) && e.convite_aberto && !e.tem_senha;
   $d("dono-c2").hidden = !criar;
@@ -1216,6 +1275,7 @@ async function carregarDono() {
         u.ultimos.map(x => `<tr><td>${x.quando}</td><td>${x.descricao || "Veículo"}</td><td class="num">${x.segundos != null ? minutos(x.segundos) : "na fila"}</td></tr>`).join("")}</tbody></table>`
         : '<p class="nota" style="margin:4px 0 0">Nenhum veículo registrado ainda.</p>'}
     </div>`).join("");
+  carregarClientes();
   clearInterval(relogioDono);
   relogioDono = setInterval(() => { if (!document.hidden && $d("t-dono").classList.contains("ativa")) carregarDono(); }, 60000);
 }
@@ -1258,7 +1318,7 @@ pintarModo();
 // Puxar a tela para baixo atualiza o aplicativo (busca a versão mais nova no servidor).
 (() => {
   const faixa = $d("puxar"); let y0 = null, puxado = 0;
-  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-priv").hidden && document.documentElement.classList.contains("com-conta");
+  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-doc").hidden && $d("folha-aceite").hidden && document.documentElement.classList.contains("com-conta");
   addEventListener("touchstart", e => { y0 = livre() ? e.touches[0].clientY : null; puxado = 0; }, { passive: true });
   addEventListener("touchmove", e => {
     if (y0 == null) return;
@@ -1296,7 +1356,8 @@ const MSG_CAMPO = {
   nascimento: "Confira a data de nascimento: dia, mês e ano.", idade: "O cadastro é para maiores de 18 anos.", profissao: "Digite a profissão.",
   cep: "Digite o CEP com 8 números.", logradouro: "Digite a rua.", numero: "Digite o número do endereço. Se não tiver, escreva S/N.",
   complemento: "O complemento ficou longo demais.", bairro: "Confira o bairro.", cidade: "Digite a cidade.", uf: "Digite a sigla do estado, com 2 letras.",
-  senha: "A senha precisa de 8 caracteres ou mais, com letra e número.", senha2: "As duas senhas não são iguais.", aceite: "Marque que leu o aviso de privacidade.",
+  senha: "A senha precisa de 8 caracteres ou mais, com letra e número.", senha2: "As duas senhas não são iguais.", aceite: "Marque que leu e concorda com os Termos de Uso e a Política de Privacidade.", interesse: "Escolha o que você usa no Pop Ducha.",
+  placa: "Confira a placa: 3 letras e 4 caracteres, como ABC1D23 ou ABC1234.", tipo: "Escolha o tipo do veículo.", modelo: "Digite a marca e o modelo.", cor: "A cor ficou longa demais.",
 };
 const ID_CAMPO = { whatsapp: "zap", nascimento: "nasc", idade: "nasc", profissao: "prof", logradouro: "rua", numero: "num", complemento: "comp" };
 function msgCli(r) {
@@ -1325,6 +1386,12 @@ const camposCli = px => `
   <div class="duas">
     <label class="campo">Data de nascimento<input id="${px}-nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></label>
     <label class="campo">Profissão<input id="${px}-prof" autocomplete="organization-title" maxlength="80"></label>
+  </div>
+  <p class="sec">O que você usa no Pop Ducha?</p>
+  <div class="escolha" id="${px}-interesse" role="radiogroup" aria-label="O que você usa no Pop Ducha">
+    <label><input type="radio" name="${px}-int" value="lavagem"><span>Lavagem</span></label>
+    <label><input type="radio" name="${px}-int" value="locacao"><span>Locação</span></label>
+    <label><input type="radio" name="${px}-int" value="ambos"><span>Os dois</span></label>
   </div>
   <p class="sec">Endereço</p>
   <label class="campo">CEP<input id="${px}-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><small id="${px}-cep-nota">Digite o CEP e o endereço aparece sozinho.</small></label>
@@ -1374,13 +1441,15 @@ function ligarCamposCli(px) {
   $d(px + "-campos").innerHTML = camposCli(px);
   for (const m of ["zap", "nasc", "cep"]) $d(px + "-" + m).addEventListener("input", e => { e.target.value = MASCARA[m](e.target.value); if (m === "cep") buscarCep(px); });
   $d(px + "-uf").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^A-Za-z]/g, "").toUpperCase(); });
-  $d(px + "-campos").addEventListener("input", e => { const c = e.target.closest(".campo"); if (c) c.classList.remove("ruim"); });
+  $d(px + "-campos").addEventListener("input", e => { const c = e.target.closest(".campo, .escolha"); if (c) c.classList.remove("ruim"); });
 }
 function lerCli(px, comEmail) {
   const v = id => $d(px + "-" + id).value.trim();
   const d = { nome: v("nome").replace(/\s+/g, " "), whatsapp: digitos(v("zap")), nascimento: "", profissao: v("prof"), cep: digitos(v("cep")),
     logradouro: v("rua"), numero: v("num"), complemento: v("comp"), bairro: v("bairro"), cidade: v("cidade"), uf: v("uf").toUpperCase() };
   if (comEmail) d.email = v("email").toLowerCase();
+  d.interesse = (document.querySelector('input[name="' + px + '-int"]:checked') || {}).value || "";
+  d.novidades = $d(px + "-novidades").checked;
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v("nasc"));
   let anos = 0;
   if (m) {
@@ -1397,6 +1466,7 @@ function lerCli(px, comEmail) {
   else if (!d.nascimento) ruim = "nascimento";
   else if (anos < 18) ruim = "idade";
   else if (d.profissao.length < 2) ruim = "profissao";
+  else if (!d.interesse) ruim = "interesse";
   else if (d.cep.length !== 8) ruim = "cep";
   else if (d.logradouro.length < 2) ruim = "logradouro";
   else if (!d.numero) ruim = "numero";
@@ -1410,7 +1480,7 @@ function acusarCli(px, campo, erro) {
   const el = $d(px + "-" + (ID_CAMPO[campo] || campo));
   if (!el) return;
   const fim = $d(px + "-end"); if (fim && fim.contains(el)) fim.hidden = false;
-  const cx = el.closest(".campo, .aceite"); if (cx) cx.classList.add("ruim");
+  const cx = el.closest(".campo, .aceite, .escolha"); if (cx) cx.classList.add("ruim");
   el.scrollIntoView({ block: "center", behavior: "smooth" });
   if (el.type !== "checkbox") el.focus({ preventScroll: true });
 }
@@ -1429,6 +1499,8 @@ function pintarPortao() {
   $d("portao-dono").hidden = !entradaDono;
   $d("conta-barra").hidden = !(tokenCli && perfilCli);
   if (perfilCli) $d("conta-ola").textContent = "Olá, " + perfilCli.nome.split(" ")[0];
+  // Os termos mudaram de versão depois do cadastro: pede o aceite de novo antes de continuar.
+  $d("folha-aceite").hidden = !(fechado && tokenCli && perfilCli && "aceite_versao" in perfilCli && perfilCli.aceite_versao !== VERSAO_TERMOS);
 }
 function guardarCli(token, perfil) {
   tokenCli = token; perfilCli = perfil; pendenteCli = "";
@@ -1437,7 +1509,7 @@ function guardarCli(token, perfil) {
 function entrouCli(r, aviso) {
   guardarCli(r.token, r.perfil); portaoForcado = false;
   document.querySelectorAll("#portao input[type=password], #k-codigo").forEach(i => { i.value = ""; });
-  pintarPortao(); irPara("t-fila");
+  pintarPortao(); irPara("t-fila"); if (window.marcarAparelho) marcarAparelho(true);
   toque(aviso + " Olá, " + r.perfil.nome.split(" ")[0] + "!");
 }
 function sairCli(vista) {
@@ -1475,7 +1547,7 @@ document.querySelectorAll("[data-vista]").forEach(b => b.addEventListener("click
   vistaCli(b.dataset.vista);
 }));
 document.querySelectorAll("[data-abrir]").forEach(b => b.addEventListener("click", () => { $d(b.dataset.abrir).hidden = false; }));
-for (const f of ["folha-conta", "folha-priv"]) $d(f).addEventListener("click", e => { if (e.target === $d(f) || e.target.closest("[data-fechar]")) $d(f).hidden = true; });
+for (const f of ["folha-conta", "folha-doc"]) $d(f).addEventListener("click", e => { if (e.target === $d(f) || e.target.closest("[data-fechar]")) $d(f).hidden = true; });
 $d("c-aceite").addEventListener("change", () => $d("c-aceite-cx").classList.remove("ruim"));
 $d("k-codigo").addEventListener("input", e => { e.target.value = digitos(e.target.value).slice(0, 6); });
 
@@ -1485,7 +1557,7 @@ $d("f-cadastro").addEventListener("submit", async e => {
   const { d, ruim } = lerCli("c", true), s1 = $d("c-senha").value;
   const campo = ruim || (!senhaBoa(s1) ? "senha" : s1 !== $d("c-senha2").value ? "senha2" : !$d("c-aceite").checked ? "aceite" : "");
   if (campo) return acusarCli("c", campo, erro);
-  d.senha = s1; d.aceite = true;
+  d.senha = s1; d.aceite = true; d.versao_termos = VERSAO_TERMOS;
   ocupar(botao, "Enviando o código…");
   const r = await contaApi("cadastrar", { dados: d });
   soltar(botao);
@@ -1510,7 +1582,12 @@ $d("f-codigo").addEventListener("submit", async e => {
     r = await rpcCli("fa_cli_confirmar", { p_email: emailCodigo, p_codigo: cod });
   }
   soltar(botao);
-  if (r && r.ok === true) return entrouCli(r, modoCodigo === "senha" ? "Senha nova salva." : "Cadastro confirmado.");
+  if (r && r.ok === true) {
+    const novo = modoCodigo !== "senha";
+    entrouCli(r, novo ? "Cadastro confirmado." : "Senha nova salva.");
+    if (novo) setTimeout(() => abrirConta(true), 700);               // convite para cadastrar o veículo, que é opcional
+    return;
+  }
   erro.textContent = msgCli(r);
 });
 $d("k-reenviar").addEventListener("click", async () => {
@@ -1555,16 +1632,19 @@ $d("f-esqueci").addEventListener("submit", async e => {
 });
 
 // Minha conta: ver e corrigir os dados, trocar a senha, sair e excluir o cadastro.
-$d("abrir-conta").addEventListener("click", () => {
+function abrirConta(comVeiculo) {
   const p = perfilCli; if (!p) return;
   const pos = (id, v) => { $d("m-" + id).value = v || ""; };
   $d("m-email").textContent = p.email;
   pos("nome", p.nome); pos("zap", MASCARA.zap(p.whatsapp)); pos("nasc", String(p.nascimento || "").split("-").reverse().join("/")); pos("prof", p.profissao);
   pos("cep", MASCARA.cep(p.cep)); pos("rua", p.logradouro); pos("num", p.numero); pos("comp", p.complemento); pos("bairro", p.bairro); pos("cidade", p.cidade); pos("uf", p.uf);
+  document.querySelectorAll('input[name="m-int"]').forEach(r => { r.checked = r.value === p.interesse; }); $d("m-novidades").checked = !!p.novidades;
   cepLido.m = p.cep; $d("m-end").hidden = false; $d("m-cep-nota").className = ""; $d("m-cep-nota").textContent = "Mudou de endereço? Digite o CEP novo.";
   $d("m-erro").textContent = ""; $d("m-excluir-cx").hidden = true; $d("m-excluir-senha").value = ""; $d("m-excluir-erro").textContent = "";
   limparRuim($d("f-conta")); $d("folha-conta").hidden = false; $d("folha-conta").firstElementChild.scrollTop = 0;
-});
+  limparVeiculo(); $d("f-veiculo").hidden = !comVeiculo || (p.veiculos || []).length >= 4; pintarVeiculos();
+}
+$d("abrir-conta").addEventListener("click", () => abrirConta(false));
 $d("f-conta").addEventListener("submit", async e => {
   e.preventDefault();
   const erro = $d("m-erro"), botao = $d("m-salvar"); erro.textContent = ""; limparRuim($d("f-conta"));
@@ -1611,6 +1691,161 @@ function passarDono() { passeDono = true; abrirDono(); pintarPortao(); }
 $d("portao-dono").addEventListener("click", passarDono);
 document.querySelector("nav").addEventListener("click", () => setTimeout(pintarPortao, 0));
 $d("dono-sair").addEventListener("click", () => setTimeout(pintarPortao, 0));
+
+// ---- tela 2.6: termos com aceite, veículos, aparelho e gestão de clientes ----
+const VERSAO_TERMOS = "2026-12-13";
+const escH = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NOME_TIPO = { compacto: "Carro", suv: "SUV", caminhonete: "Caminhonete", moto: "Moto" };
+const NOME_INT = { lavagem: "Só lavagem", locacao: "Só locação", ambos: "Lavagem e locação" };
+
+// Termos de Uso e Política de Privacidade: o mesmo texto das páginas públicas, aberto dentro do aplicativo.
+const DOCS = { termos: ["Termos de Uso", "termos.html"], privacidade: ["Política de Privacidade", "privacidade.html"] };
+async function abrirDoc(qual) {
+  const [titulo, arq] = DOCS[qual], corpo = $d("doc-corpo");
+  $d("doc-titulo").textContent = titulo; corpo.innerHTML = '<p class="nota" style="margin:8px 0">Abrindo…</p>';
+  $d("folha-doc").hidden = false; $d("folha-doc").firstElementChild.scrollTop = 0;
+  try {
+    const art = new DOMParser().parseFromString(await (await fetch(arq)).text(), "text/html").querySelector("article");
+    art.querySelector("h1").remove(); corpo.innerHTML = art.innerHTML;
+  } catch (x) { corpo.innerHTML = `<p class="nota" style="margin:8px 0">Não deu para abrir aqui. <a href="${arq}">Abrir a página</a>.</p>`; }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-doc]"); if (b) { e.preventDefault(); return abrirDoc(b.dataset.doc); }
+  const a = e.target.closest("#doc-corpo a"); if (!a) return;
+  const qual = /termos\.html$/.test(a.getAttribute("href")) ? "termos" : /privacidade\.html$/.test(a.getAttribute("href")) ? "privacidade" : "";
+  if (qual) { e.preventDefault(); abrirDoc(qual); }
+});
+$d("ac-ok").addEventListener("click", async () => {
+  const b = $d("ac-ok"); $d("ac-erro").textContent = ""; ocupar(b, "Salvando…");
+  const r = await rpcCli("fa_cli_aceitar", { p_token: tokenCli, p_versao: VERSAO_TERMOS });
+  soltar(b);
+  if (r && r.ok === true) { guardarCli(tokenCli, r.perfil); $d("folha-aceite").hidden = true; return; }
+  if (r && r.motivo === "sessao") { $d("folha-aceite").hidden = true; return sairCli(); }
+  $d("ac-erro").textContent = msgCli(r);
+});
+$d("ac-sair").addEventListener("click", () => { $d("folha-aceite").hidden = true; rpcCli("fa_cli_sair", { p_token: tokenCli }); sairCli(); });
+
+// Meus veículos: até 4, opcional. Placa antiga (ABC1234) ou Mercosul (ABC1D23).
+function pintarVeiculos() {
+  const vs = (perfilCli && perfilCli.veiculos) || [];
+  $d("v-lista").innerHTML = vs.length ? vs.map(v => `<div class="veic"><span class="placa">${escH(v.placa)}</span>
+    <div><b>${escH(v.modelo)}</b><small>${NOME_TIPO[v.tipo] || ""}${v.cor ? " · " + escH(v.cor) : ""}</small></div>
+    <button type="button" class="link perigo" data-tirar="${escH(v.id)}" aria-label="Excluir o veículo ${escH(v.placa)}">Excluir</button></div>`).join("")
+    : '<p class="nota" style="margin:0 0 10px">Nenhum veículo cadastrado. O cadastro é opcional.</p>';
+  $d("v-novo").hidden = vs.length >= 4 || !$d("f-veiculo").hidden;
+  $d("v-cheio").hidden = vs.length < 4;
+}
+function limparVeiculo() {
+  ["v-placa", "v-modelo", "v-cor"].forEach(i => { $d(i).value = ""; });
+  document.querySelectorAll('input[name="v-tipo"]').forEach(r => { r.checked = false; });
+  $d("v-erro").textContent = ""; limparRuim($d("f-veiculo"));
+}
+$d("v-novo").addEventListener("click", () => { limparVeiculo(); $d("f-veiculo").hidden = false; $d("v-novo").hidden = true; $d("v-placa").focus(); });
+$d("v-cancelar").addEventListener("click", () => { $d("f-veiculo").hidden = true; pintarVeiculos(); });
+$d("v-placa").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7); });
+$d("f-veiculo").addEventListener("input", e => { const c = e.target.closest(".campo, .escolha"); if (c) c.classList.remove("ruim"); });
+$d("f-veiculo").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("v-erro"), b = $d("v-salvar"); erro.textContent = ""; limparRuim($d("f-veiculo"));
+  const tipo = (document.querySelector('input[name="v-tipo"]:checked') || {}).value || "";
+  const d = { placa: $d("v-placa").value, tipo, modelo: $d("v-modelo").value.trim(), cor: $d("v-cor").value.trim() };
+  const campo = !/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(d.placa) ? "placa" : !tipo ? "tipo" : d.modelo.length < 2 ? "modelo" : "";
+  if (campo) return acusarCli("v", campo, erro);
+  ocupar(b, "Salvando…");
+  const r = await rpcCli("fa_cli_veiculo_salvar", { p_token: tokenCli, p: d });
+  soltar(b);
+  if (r && r.ok === true) { guardarCli(tokenCli, r.perfil); $d("f-veiculo").hidden = true; pintarVeiculos(); toque("Veículo salvo."); return; }
+  if (r && r.motivo === "sessao") return sairCli();
+  if (r && r.motivo === "campo") return acusarCli("v", r.campo, erro);
+  erro.textContent = r && r.motivo === "limite_veiculos" ? "Você já tem 4 veículos cadastrados." : msgCli(r);
+});
+$d("v-lista").addEventListener("click", async e => {
+  const b = e.target.closest("[data-tirar]"); if (!b) return;
+  b.disabled = true;
+  const r = await rpcCli("fa_cli_veiculo_excluir", { p_token: tokenCli, p_id: b.dataset.tirar });
+  if (r && r.ok === true) { guardarCli(tokenCli, r.perfil); pintarVeiculos(); toque("Veículo excluído."); return; }
+  b.disabled = false; toque(msgCli(r));
+});
+
+// Cada aparelho se apresenta com um número aleatório próprio (não identifica a pessoa): é assim que o dono vê quantos aplicativos estão em uso.
+(() => {
+  let id = ""; try { id = localStorage.getItem("fila-aparelho") || ""; } catch (x) { return; }
+  if (!/^[0-9a-f-]{36}$/.test(id)) {
+    id = crypto.randomUUID ? crypto.randomUUID()
+      : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+    try { localStorage.setItem("fila-aparelho", id); } catch (x) { return; }
+  }
+  const tipo = nativo ? "android" : (matchMedia("(display-mode: standalone)").matches || navigator.standalone) ? "pwa" : "navegador";
+  window.marcarAparelho = forcar => {                                  // no máximo uma vez a cada 6 horas por aparelho
+    const chave = "fila-aparelho-visto-" + tipo; let visto = 0; try { visto = +localStorage.getItem(chave) || 0; } catch (x) {}
+    if (!forcar && Date.now() - visto < 6 * 3600 * 1000) return;
+    rpc("fa_aparelho", { p_id: id, p_tipo: tipo, p_token: tokenCli || null })
+      .then(() => { try { localStorage.setItem(chave, String(Date.now())); } catch (x) {} }).catch(() => {});
+  };
+  marcarAparelho(false);
+})();
+
+// Painel do dono: clientes cadastrados, aplicativos em uso, perfil e lista.
+var dadosClientes = null, abertosCli = new Set();
+const tantos = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+function fatias(titulo, itens, nota) {
+  const total = itens.reduce((s, i) => s + i[1], 0);
+  return `<div class="graf-t">${titulo}</div>` + (total ? itens.map(([nome, n]) => `<div class="fatia"><span>${escH(nome)}</span><div><i style="width:${Math.round(n / total * 100)}%"></i></div><b>${n}</b><em>${Math.round(n / total * 100)}%</em></div>`).join("")
+    : '<p class="nota" style="margin:4px 0 0">Sem dados ainda.</p>') + (nota ? `<div class="quando">${nota}</div>` : "");
+}
+function pintarNumerosClientes() {
+  const d = dadosClientes, c = d.clientes, a = d.aparelhos, v = d.veiculos;
+  $d("dc-numeros").innerHTML = `
+    <div class="graf-t">Clientes cadastrados</div>
+    <div class="kpis"><div class="kpi forte"><span>Total</span><b>${c.total}</b></div><div class="kpi"><span>Hoje</span><b>${c.hoje}</b></div>
+      <div class="kpi"><span>7 dias</span><b>${c.semana}</b></div><div class="kpi"><span>30 dias</span><b>${c.mes}</b></div></div>
+    <div class="quando">${tantos(c.pendentes, "cadastro aguarda", "cadastros aguardam")} o código do e-mail. ${tantos(c.novidades, "cliente aceita", "clientes aceitam")} receber novidades.</div>
+    <div class="graf-t">Aplicativos em uso nos últimos 30 dias</div>
+    <div class="kpis"><div class="kpi forte"><span>Instalados</span><b>${a.android + a.pwa}</b></div><div class="kpi"><span>Android</span><b>${a.android}</b></div>
+      <div class="kpi"><span>Tela inicial</span><b>${a.pwa}</b></div><div class="kpi"><span>Navegador</span><b>${a.navegador}</b></div></div>
+    <div class="quando">${tantos(a.hoje, "aparelho abriu", "aparelhos abriram")} o aplicativo hoje. Atualizado em ${d.gerado_em}.</div>`;
+  $d("dc-perfil").innerHTML =
+    fatias("O que o cliente usa", [["Só lavagem", d.interesse.lavagem], ["Só locação", d.interesse.locacao], ["Lavagem e locação", d.interesse.ambos]], "Informado pelo cliente no cadastro.")
+    + fatias("Veículos cadastrados", [["Carro", v.compacto], ["SUV", v.suv], ["Caminhonete", v.caminhonete], ["Moto", v.moto]], tantos(v.clientes_com, "cliente tem", "clientes têm") + " veículo cadastrado.")
+    + fatias("Cidade", d.cidades.map(x => [x.nome, x.n])) + fatias("Idade", d.idades.map(x => [x.nome, x.n])) + fatias("Profissões mais comuns", d.profissoes.map(x => [x.nome, x.n]));
+}
+function pintarListaClientes() {
+  const q = $d("dc-busca").value.trim().toLowerCase(), numeros = digitos(q);
+  const lista = dadosClientes.lista.filter(c => !q || [c.nome, c.cidade, c.email, c.profissao, c.bairro || ""].concat(c.veiculos.map(v => v.placa + " " + v.modelo)).join(" ").toLowerCase().includes(q)
+    || (numeros.length >= 4 && c.whatsapp.includes(numeros)));
+  $d("dc-lista").innerHTML = lista.length ? lista.slice(0, 100).map(c => `<details class="cli" data-k="${escH(c.email)}"${abertosCli.has(c.email) ? " open" : ""}>
+      <summary><b>${escH(c.nome)}</b><span>${escH(c.cidade)}/${escH(c.uf)} · ${NOME_INT[c.interesse] || "Sem perfil"}${c.veiculos.length ? " · " + tantos(c.veiculos.length, "veículo", "veículos") : ""}</span></summary>
+      <p><a href="https://wa.me/55${escH(c.whatsapp)}" target="_blank" rel="noopener">WhatsApp ${escH(MASCARA.zap(c.whatsapp))}</a><br>${escH(c.email)}<br>${escH(c.profissao)}, ${c.idade} anos${c.bairro ? " · " + escH(c.bairro) : ""}<br>Cliente desde ${c.desde} · ${c.novidades ? "aceita receber novidades" : "não quer receber novidades"}</p>
+      ${c.veiculos.map(v => `<p><span class="placa">${escH(v.placa)}</span> ${escH(v.modelo)} (${NOME_TIPO[v.tipo] || ""}${v.cor ? ", " + escH(v.cor) : ""})</p>`).join("")}
+    </details>`).join("") + (lista.length > 100 ? `<p class="nota" style="margin:10px 0">Aparecem 100 de ${lista.length}. Use a busca.</p>` : "")
+    : `<p class="nota" style="margin:4px 0 10px">${q ? "Nenhum cliente com essa busca." : "Nenhum cliente cadastrado ainda."}</p>`;
+}
+function baixarClientes() {
+  const seguro = x => { const s = String(x == null ? "" : x); return /^[=+\-@]/.test(s) ? "'" + s : s; };
+  const cab = ["Nome", "WhatsApp", "E-mail", "Cidade", "UF", "Bairro", "Profissão", "Idade", "Perfil", "Aceita novidades", "Cliente desde", "Veículos"];
+  const linhas = dadosClientes.lista.map(c => [c.nome, c.whatsapp, c.email, c.cidade, c.uf, c.bairro, c.profissao, c.idade, NOME_INT[c.interesse] || "",
+    c.novidades ? "Sim" : "Não", c.desde, c.veiculos.map(v => v.placa + " " + v.modelo).join(" | ")]);
+  const csv = "\ufeff" + [cab].concat(linhas).map(l => l.map(x => '"' + seguro(x).replace(/"/g, '""') + '"').join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "clientes-pop-ducha.csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+async function carregarClientes() {
+  const r = await rpc("fa_painel_clientes", { p_senha: senhaDono }).catch(() => null);
+  if (!r || !r.ok) return;
+  dadosClientes = await r.json();
+  const cx = $d("dono-clientes");
+  if (!cx.firstElementChild) {
+    cx.innerHTML = `<div class="cartao"><div class="nome">Clientes e aplicativos</div><div id="dc-numeros"></div></div>
+      <div class="cartao"><div class="nome">Perfil dos clientes</div><div id="dc-perfil"></div></div>
+      <div class="cartao"><div class="nome">Lista de clientes</div>
+        <label class="campo" style="margin:12px 0 8px">Buscar<input id="dc-busca" type="search" placeholder="Nome, cidade, placa ou telefone" autocomplete="off"></label>
+        <div id="dc-lista"></div><button type="button" class="botao claro" id="dc-baixar" style="margin-top:12px">Baixar a lista em planilha</button></div>`;
+    $d("dc-busca").addEventListener("input", pintarListaClientes);
+    $d("dc-baixar").addEventListener("click", baixarClientes); $d("dc-baixar").hidden = !!nativo;
+    $d("dc-lista").addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.k; if (k) { if (e.target.open) abertosCli.add(k); else abertosCli.delete(k); } }, true);
+  }
+  pintarNumerosClientes(); pintarListaClientes();
+}
 
 if (pendenteCli && !tokenCli) irCodigo(pendenteCli, "cadastro", 0);
 pintarPortao();

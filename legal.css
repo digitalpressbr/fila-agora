@@ -1,0 +1,23 @@
+/* Páginas de Termos de Uso, Política de Privacidade e exclusão de conta do aplicativo Pop Ducha. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #f3f7fc; color: #0a1c3a; font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+header { background: #0c264b; color: #fff; padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
+header img { border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,0.22); }
+header b { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1; }
+header span { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.85; margin-top: 4px; }
+main { max-width: 720px; margin: 0 auto; padding: 8px 20px 20px; }
+article { background: #fff; border: 1px solid #dbe4f3; border-radius: 20px; padding: 22px 22px 14px; margin-top: 16px; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; }
+h2 { font-size: 1rem; margin: 22px 0 8px; color: #0c264b; }
+p, li, td, th { font-size: 0.9rem; line-height: 1.55; font-weight: 500; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 10px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+.versao { color: #566684; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+a { color: #0c264b; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid #dbe4f3; }
+th { background: #d9f0fb; font-weight: 800; }
+footer { max-width: 720px; margin: 0 auto; padding: 6px 20px 30px; text-align: center; font-size: 0.8rem; font-weight: 600; color: #566684; }
+footer p { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.66rem; color: #8794ad; margin-top: 14px; }
+footer img { border-radius: 50%; }
