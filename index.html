@@ -283,7 +283,45 @@
   .visor .leg { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 12px); margin: 0; padding: 0 18px;
     text-align: center; color: #fff; font-size: 0.8rem; font-weight: 600; line-height: 1.35; pointer-events: none; text-shadow: 0 1px 3px #000; }
   .visor.zoom .seta, .visor.zoom .leg { display: none; }
+
+  /* cadastro do cliente */
+  html:not(.com-conta) body { overflow: hidden; }
+  .portao { position: fixed; inset: 0; z-index: 30; background: var(--fundo); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  html.com-conta .portao { display: none; }
+  .portao .cabeca { background: var(--anil); color: #fff; padding: max(22px, env(safe-area-inset-top)) 20px 24px; border-radius: 0 0 26px 26px; }
+  .portao .cabeca > div { max-width: 488px; margin: 0 auto; }
+  .portao .miolo { max-width: 520px; margin: 0 auto; padding: 4px 16px calc(26px + env(safe-area-inset-bottom)); }
+  .portao h2 { font-size: 1.3rem; margin: 18px 4px 6px; }
+  .portao .nota { margin: 0 4px 16px; }
+  .vista[hidden] { display: none; }
+  .sec { margin: 18px 0 10px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--anil); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  .duas.n { grid-template-columns: 0.8fr 1.2fr; } .duas.c { grid-template-columns: 1.5fr 0.5fr; }
+  .campo input:focus { outline: 3px solid var(--ceu); outline-offset: 1px; border-color: var(--ceu); }
+  .campo input[readonly] { background: var(--fundo); color: var(--suave); }
+  .campo.ruim input { border-color: var(--cheio); background: #fff5f4; }
+  .campo small { display: block; margin-top: 6px; font-size: 0.76rem; font-weight: 600; color: var(--suave); line-height: 1.35; }
+  .campo small.ruim { color: var(--cheio); } .campo small.bom { color: var(--livre); }
+  .campo.codigo input { text-align: center; font-size: 1.7rem; letter-spacing: 0.4em; font-weight: 800; padding-left: 0.4em; }
+  .regras { list-style: none; margin: -2px 0 12px; padding: 0; font-size: 0.78rem; font-weight: 700; color: var(--suave); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .regras li::before { content: "\25CB\00A0"; } .regras li.ok { color: var(--livre); } .regras li.ok::before { content: "\2713\00A0"; }
+  .aceite { display: flex; gap: 10px; align-items: center; font-size: 0.84rem; font-weight: 600; margin: 6px 0 12px; line-height: 1.35; }
+  .aceite input { width: 24px; height: 24px; flex: none; accent-color: var(--anil); }
+  .aceite.ruim { color: var(--cheio); }
+  .link { border: 0; background: none; font: inherit; font-size: 0.86rem; font-weight: 800; color: var(--anil); text-decoration: underline; cursor: pointer; padding: 12px 6px; min-height: 44px; }
+  .link.miudo { padding: 0; min-height: 0; font-size: inherit; }
+  .link.meio { display: block; margin: 4px auto 0; }
+  .link.perigo { color: var(--cheio); }
+  .botao.claro { background: var(--ceu-claro); color: var(--anil); }
+  .botao.perigo { background: var(--cheio); }
+  .botao[disabled] { opacity: 0.6; cursor: default; }
+  .botao[hidden], .link[hidden] { display: none; }
+  .conta-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 4px 0; font-size: 0.86rem; font-weight: 700; color: var(--suave); }
+  .conta-barra[hidden] { display: none; }
+  .conta-barra button { border: 0; border-radius: 12px; padding: 9px 14px; min-height: 40px; font: inherit; font-weight: 800; font-size: 0.78rem; background: var(--ceu-claro); color: var(--anil); cursor: pointer; }
+  .priv p { font-size: 0.88rem; font-weight: 500; line-height: 1.5; margin: 0 0 12px; } .priv b { font-weight: 800; }
 </style>
+<script>try { if (localStorage.getItem("fila-cliente") || localStorage.getItem("fila-dono")) document.documentElement.classList.add("com-conta"); } catch (x) {}</script>
 </head>
 <body>
 <div class="moldura">
@@ -304,6 +342,7 @@
   </header>
 
   <main>
+    <div class="conta-barra" id="conta-barra" hidden><span id="conta-ola"></span><button type="button" id="abrir-conta">Minha conta</button></div>
     <section class="tela ativa" id="t-fila">
       <div class="permissoes" id="permissoes" hidden>
         <h3>Libere os avisos</h3>
@@ -449,6 +488,113 @@
 <div class="alarme" id="chamada" role="alertdialog" aria-labelledby="ch-titulo" hidden>
   <svg viewBox="0 0 62 36" aria-hidden="true"><path d="M3 26v-6c0-2 1-3 3-3l6-1 6-8c1-2 2-2 4-2h17c2 0 3 0 4 2l7 8 6 1c2 0 3 1 3 3v6c0 1-1 2-2 2H5c-1 0-2-1-2-2z" fill="#10a9e4" stroke="#fff" stroke-width="1.6"/><path d="M22 8h8v8H16zM33 8h7l6 8H33z" fill="#d9f0fb"/><circle cx="16" cy="28" r="6" fill="#fff"/><circle cx="46" cy="28" r="6" fill="#fff"/></svg>
   <h2 id="ch-titulo"></h2><p id="ch-corpo"></p><button id="ch-ok">Ok, estou indo</button>
+</div>
+<div class="portao" id="portao">
+  <div class="cabeca"><div class="marca">
+    <img src="popducha.png" alt="Pop Ducha" width="58" height="58">
+    <div><b>Pop Ducha</b><span>lava rápido</span></div>
+  </div></div>
+  <div class="miolo">
+    <div class="vista" id="pc-cadastro">
+      <h2>Crie o seu cadastro</h2>
+      <p class="nota">É uma vez só. Depois o aplicativo abre direto na fila.</p>
+      <form id="f-cadastro" novalidate>
+        <div id="c-campos"></div>
+        <p class="sec">Senha</p>
+        <label class="campo">Crie uma senha<input type="password" id="c-senha" autocomplete="new-password" maxlength="72"></label>
+        <ul class="regras" data-de="c-senha"><li data-r="tam">8 caracteres ou mais</li><li data-r="letra">uma letra</li><li data-r="num">um número</li></ul>
+        <label class="campo">Repita a senha<input type="password" id="c-senha2" autocomplete="new-password" maxlength="72"></label>
+        <label class="aceite"><input type="checkbox" data-ver="c-senha,c-senha2"><span>Mostrar a senha</span></label>
+        <label class="aceite" id="c-aceite-cx"><input type="checkbox" id="c-aceite"><span>Li e aceito o <button type="button" class="link miudo" data-abrir="folha-priv">aviso de privacidade</button>.</span></label>
+        <p class="erro" id="c-erro" role="alert"></p>
+        <button class="botao" id="c-enviar">Criar cadastro</button>
+      </form>
+      <button type="button" class="link meio" data-vista="pc-entrar">Já tenho cadastro. Entrar</button>
+    </div>
+
+    <div class="vista" id="pc-codigo" hidden>
+      <h2 id="k-titulo">Confirme o seu e-mail</h2>
+      <p class="nota">Enviamos um código de 6 números para <b id="k-email"></b>. Se não achar, olhe a caixa de spam.</p>
+      <form id="f-codigo" novalidate>
+        <label class="campo codigo">Código<input id="k-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
+        <div id="k-senhas" hidden>
+          <label class="campo">Senha nova<input type="password" id="k-senha" autocomplete="new-password" maxlength="72"></label>
+          <ul class="regras" data-de="k-senha"><li data-r="tam">8 caracteres ou mais</li><li data-r="letra">uma letra</li><li data-r="num">um número</li></ul>
+          <label class="campo">Repita a senha nova<input type="password" id="k-senha2" autocomplete="new-password" maxlength="72"></label>
+          <label class="aceite"><input type="checkbox" data-ver="k-senha,k-senha2"><span>Mostrar a senha</span></label>
+        </div>
+        <p class="erro" id="k-erro" role="alert"></p>
+        <button class="botao" id="k-confirmar">Confirmar</button>
+      </form>
+      <button type="button" class="botao claro" id="k-reenviar">Enviar outro código</button>
+      <button type="button" class="link meio" id="k-voltar">Voltar</button>
+    </div>
+
+    <div class="vista" id="pc-entrar" hidden>
+      <h2>Entrar</h2>
+      <p class="nota">Use o e-mail e a senha do seu cadastro.</p>
+      <form id="f-entrar" novalidate>
+        <label class="campo">E-mail<input type="email" id="e-email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="160"></label>
+        <label class="campo">Senha<input type="password" id="e-senha" autocomplete="current-password" maxlength="72"></label>
+        <label class="aceite"><input type="checkbox" data-ver="e-senha"><span>Mostrar a senha</span></label>
+        <p class="erro" id="e-erro" role="alert"></p>
+        <button class="botao" id="e-entrar">Entrar</button>
+      </form>
+      <button type="button" class="botao claro" data-vista="pc-esqueci">Esqueci a senha</button>
+      <button type="button" class="link meio" data-vista="pc-cadastro">Ainda não tenho cadastro</button>
+    </div>
+
+    <div class="vista" id="pc-esqueci" hidden>
+      <h2>Esqueci a senha</h2>
+      <p class="nota">Digite o e-mail do cadastro. Se ele tiver cadastro, o código para criar uma senha nova chega em instantes.</p>
+      <form id="f-esqueci" novalidate>
+        <label class="campo">E-mail<input type="email" id="q-email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="160"></label>
+        <p class="erro" id="q-erro" role="alert"></p>
+        <button class="botao" id="q-enviar">Enviar o código</button>
+      </form>
+      <button type="button" class="link meio" data-vista="pc-entrar">Voltar</button>
+    </div>
+
+    <p class="versao" id="portao-versao" style="margin-top:22px"></p>
+    <button class="dono-link" id="portao-dono" hidden>Área do dono</button>
+    <p class="assinatura-fim"><img src="digitalpressbr.png" alt="" width="14" height="14">Desenvolvido por Digital Press BR</p>
+  </div>
+</div>
+
+<div class="folha" id="folha-conta" hidden>
+  <div class="cx">
+    <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
+    <h2>Minha conta</h2>
+    <p class="sub2" id="m-email"></p>
+    <form id="f-conta" novalidate>
+      <div id="m-campos"></div>
+      <p class="erro" id="m-erro" role="alert"></p>
+      <button class="botao" id="m-salvar">Salvar</button>
+    </form>
+    <button type="button" class="botao claro" id="m-senha">Trocar a senha</button>
+    <button type="button" class="botao claro" id="m-sair">Sair da conta</button>
+    <button type="button" class="link meio" data-abrir="folha-priv">Aviso de privacidade</button>
+    <button type="button" class="link meio perigo" id="m-excluir">Excluir meu cadastro</button>
+    <div id="m-excluir-cx" hidden>
+      <p class="nota" style="margin:6px 0 12px">Isso apaga os seus dados do aplicativo e não tem volta. Para confirmar, digite a sua senha.</p>
+      <label class="campo">Senha<input type="password" id="m-excluir-senha" autocomplete="current-password" maxlength="72"></label>
+      <p class="erro" id="m-excluir-erro" role="alert"></p>
+      <button type="button" class="botao perigo" id="m-excluir-ok">Excluir de vez</button>
+    </div>
+  </div>
+</div>
+
+<div class="folha" id="folha-priv" hidden>
+  <div class="cx priv">
+    <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
+    <h2>Aviso de privacidade</h2>
+    <p class="sub2">Como o Pop Ducha cuida dos seus dados.</p>
+    <p><b>Para que serve.</b> O cadastro identifica você no aplicativo e permite que o Pop Ducha fale com você sobre os serviços.</p>
+    <p><b>O que fica guardado.</b> Nome, WhatsApp, e-mail, data de nascimento, profissão e endereço. A senha fica cifrada e ninguém consegue ler.</p>
+    <p><b>Quem tem acesso.</b> A equipe do Pop Ducha e a Digital Press BR, que desenvolve e mantém o aplicativo. Os dados não são vendidos nem repassados a outras empresas.</p>
+    <p><b>Seus direitos.</b> Em "Minha conta" você vê e corrige os dados e pode excluir o cadastro quando quiser. Ao excluir, os dados são apagados.</p>
+    <p><b>Dúvidas.</b> Fale com o Pop Ducha em qualquer unidade ou pelo Instagram @popducha.</p>
+  </div>
 </div>
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
   <div class="rolo" id="visor-rolo"><img id="visor-img" alt=""></div>
@@ -949,7 +1095,7 @@ if (nativo) { try { pref.ligado = !!JSON.parse(nativo.estado()).ligado; guardar(
     else if (dy > 90 && dy > Math.abs(dx) * 1.5) sair();                                                                    // arrastar para baixo fecha
   }, { passive: true });
 })();
-const VERSAO_WEB = "2.4";
+const VERSAO_WEB = "2.5";
 (() => {
   let app = ""; try { if (nativo && nativo.versao) app = nativo.versao(); } catch (x) {}
   document.getElementById("versao").textContent = "Pop Ducha · " + (nativo ? "aplicativo Android " + (app || "1.2 ou anterior") + " · " : "") + "tela " + VERSAO_WEB;
@@ -1112,7 +1258,7 @@ pintarModo();
 // Puxar a tela para baixo atualiza o aplicativo (busca a versão mais nova no servidor).
 (() => {
   const faixa = $d("puxar"); let y0 = null, puxado = 0;
-  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden;
+  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-priv").hidden && document.documentElement.classList.contains("com-conta");
   addEventListener("touchstart", e => { y0 = livre() ? e.touches[0].clientY : null; puxado = 0; }, { passive: true });
   addEventListener("touchmove", e => {
     if (y0 == null) return;
@@ -1132,6 +1278,347 @@ pintarModo();
     faixa.style.height = "0"; faixa.classList.remove("ativo"); y0 = null; puxado = 0;
   });
 })();
+// ---- cadastro do cliente: dados, CEP automático, código por e-mail e senha ----
+const URL_CONTA = "https://hadbqjgfqfokutltiqra.supabase.co/functions/v1/fa-conta";
+let tokenCli = ""; try { tokenCli = localStorage.getItem("fila-cliente") || ""; } catch (x) {}
+let perfilCli = null; try { perfilCli = JSON.parse(localStorage.getItem("fila-cliente-perfil") || "null"); } catch (x) {}
+let pendenteCli = ""; try { pendenteCli = localStorage.getItem("fila-cliente-pendente") || ""; } catch (x) {}
+let passeDono = !!conviteDono, portaoForcado = false, modoCodigo = "cadastro", emailCodigo = "";
+const digitos = t => String(t || "").replace(/\D/g, "");
+const contaApi = (acao, corpo) => fetch(URL_CONTA, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" },
+  body: JSON.stringify(Object.assign({ acao }, corpo)) }).then(r => r.json()).catch(() => null);
+const rpcCli = (nome, corpo) => rpc(nome, corpo).then(r => r.json()).catch(() => null);
+const senhaBoa = s => s.length >= 8 && s.length <= 72 && /[A-Za-zÀ-ÿ]/.test(s) && /[0-9]/.test(s);
+const emailBom = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+const MSG_CAMPO = {
+  nome: "Digite o nome completo, com sobrenome.", whatsapp: "Confira o WhatsApp: DDD e número.", email: "Confira o e-mail.",
+  nascimento: "Confira a data de nascimento: dia, mês e ano.", idade: "O cadastro é para maiores de 18 anos.", profissao: "Digite a profissão.",
+  cep: "Digite o CEP com 8 números.", logradouro: "Digite a rua.", numero: "Digite o número do endereço. Se não tiver, escreva S/N.",
+  complemento: "O complemento ficou longo demais.", bairro: "Confira o bairro.", cidade: "Digite a cidade.", uf: "Digite a sigla do estado, com 2 letras.",
+  senha: "A senha precisa de 8 caracteres ou mais, com letra e número.", senha2: "As duas senhas não são iguais.", aceite: "Marque que leu o aviso de privacidade.",
+};
+const ID_CAMPO = { whatsapp: "zap", nascimento: "nasc", idade: "nasc", profissao: "prof", logradouro: "rua", numero: "num", complemento: "comp" };
+function msgCli(r) {
+  if (!r || r.ok === undefined) return "Sem conexão. Tente de novo.";
+  switch (r.motivo) {
+    case "ja_existe": return "Este e-mail já tem cadastro. Toque em \"Já tenho cadastro\" para entrar.";
+    case "sem_cadastro": return "Não achamos esse cadastro. Preencha os dados de novo.";
+    case "aguarde": return "Espere " + (r.segundos || 50) + " segundos para pedir outro código.";
+    case "limite": return "Muitos códigos pedidos hoje. Tente de novo amanhã.";
+    case "email": return "Não foi possível enviar o e-mail agora. Tente de novo em instantes.";
+    case "errado": return "Código incorreto. Confira os 6 números.";
+    case "expirado": return "Este código não vale mais. Peça outro.";
+    case "bloqueado": return "Muitas tentativas. Peça outro código.";
+    case "incorreta": return "E-mail ou senha incorretos.";
+    case "travado": return "Muitas tentativas. Tente de novo em " + (r.minutos || 15) + " minutos.";
+    case "campo": return MSG_CAMPO[r.campo] || "Confira os dados.";
+    default: return "Não deu certo agora. Tente de novo.";
+  }
+}
+
+// Campos de dados pessoais e endereço: os mesmos no cadastro (c) e em Minha conta (m).
+const camposCli = px => `
+  <label class="campo">Nome completo<input id="${px}-nome" autocomplete="name" autocapitalize="words" maxlength="120"></label>
+  <label class="campo">WhatsApp com DDD<input id="${px}-zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(64) 99999-9999" maxlength="15"></label>
+  ${px === "c" ? `<label class="campo">E-mail<input id="c-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="160"><small>O código de confirmação chega neste e-mail.</small></label>` : ""}
+  <div class="duas">
+    <label class="campo">Data de nascimento<input id="${px}-nasc" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10"></label>
+    <label class="campo">Profissão<input id="${px}-prof" autocomplete="organization-title" maxlength="80"></label>
+  </div>
+  <p class="sec">Endereço</p>
+  <label class="campo">CEP<input id="${px}-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><small id="${px}-cep-nota">Digite o CEP e o endereço aparece sozinho.</small></label>
+  <div id="${px}-end" hidden>
+    <label class="campo">Rua<input id="${px}-rua" autocomplete="address-line1" maxlength="160"></label>
+    <div class="duas n">
+      <label class="campo">Número<input id="${px}-num" maxlength="15"></label>
+      <label class="campo">Complemento (opcional)<input id="${px}-comp" maxlength="80"></label>
+    </div>
+    <label class="campo">Bairro<input id="${px}-bairro" maxlength="100"></label>
+    <div class="duas c">
+      <label class="campo">Cidade<input id="${px}-cidade" maxlength="100"></label>
+      <label class="campo">Estado<input id="${px}-uf" maxlength="2" autocapitalize="characters"></label>
+    </div>
+  </div>`;
+const MASCARA = {
+  zap: t => { const d = digitos(t).slice(0, 11); if (d.length < 3) return d ? "(" + d : ""; const meio = d.length > 10 ? 7 : 6;
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, meio) + (d.length > meio ? "-" + d.slice(meio) : ""); },
+  nasc: t => { const d = digitos(t).slice(0, 8); return d.slice(0, 2) + (d.length > 2 ? "/" + d.slice(2, 4) : "") + (d.length > 4 ? "/" + d.slice(4) : ""); },
+  cep: t => { const d = digitos(t).slice(0, 8); return d.slice(0, 5) + (d.length > 5 ? "-" + d.slice(5) : ""); },
+};
+const cepLido = {};
+// Busca o endereço pelo CEP assim que os 8 números são digitados (ViaCEP; se ele não responder, BrasilAPI). Uma consulta por CEP.
+async function buscarCep(px) {
+  const cep = digitos($d(px + "-cep").value), nota = $d(px + "-cep-nota");
+  if (cep.length !== 8 || cepLido[px] === cep) return;
+  cepLido[px] = cep; nota.className = ""; nota.textContent = "Buscando o endereço…";
+  const pedir = async url => { const c = new AbortController(), r = setTimeout(() => c.abort(), 7000);
+    try { const resp = await fetch(url, { signal: c.signal }); return { status: resp.status, j: await resp.json() }; } finally { clearTimeout(r); } };
+  let e = null;
+  try { const a = await pedir("https://viacep.com.br/ws/" + cep + "/json/");
+    e = a.j && !a.j.erro && a.j.localidade ? { rua: a.j.logradouro, bairro: a.j.bairro, cidade: a.j.localidade, uf: a.j.uf } : false; } catch (x) {}
+  if (e === null) try { const b = await pedir("https://brasilapi.com.br/api/cep/v1/" + cep);
+    e = b.status === 200 && b.j.city ? { rua: b.j.street, bairro: b.j.neighborhood, cidade: b.j.city, uf: b.j.state } : b.status === 404 ? false : null; } catch (x) {}
+  if (digitos($d(px + "-cep").value) !== cep) return;                    // o CEP mudou enquanto a busca corria
+  const pos = (id, v) => { $d(px + "-" + id).value = v || ""; };
+  if (e === false) { cepLido[px] = ""; nota.className = "ruim"; nota.textContent = "CEP não encontrado. Confira os números."; return; }
+  $d(px + "-end").hidden = false;
+  if (!e) { cepLido[px] = ""; nota.className = ""; nota.textContent = "Não deu para buscar o CEP agora. Preencha o endereço abaixo.";
+    $d(px + "-cidade").readOnly = false; $d(px + "-uf").readOnly = false; return; }
+  pos("rua", e.rua); pos("bairro", e.bairro); pos("cidade", e.cidade); pos("uf", e.uf);
+  $d(px + "-cidade").readOnly = true; $d(px + "-uf").readOnly = true;
+  nota.className = "bom"; nota.textContent = e.rua ? "Endereço encontrado. Falta só o número." : "Este CEP vale para a cidade inteira. Digite a rua e o número.";
+  const foco = $d(px + (e.rua ? "-num" : "-rua")); if (document.activeElement === $d(px + "-cep")) foco.focus();
+}
+function ligarCamposCli(px) {
+  $d(px + "-campos").innerHTML = camposCli(px);
+  for (const m of ["zap", "nasc", "cep"]) $d(px + "-" + m).addEventListener("input", e => { e.target.value = MASCARA[m](e.target.value); if (m === "cep") buscarCep(px); });
+  $d(px + "-uf").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^A-Za-z]/g, "").toUpperCase(); });
+  $d(px + "-campos").addEventListener("input", e => { const c = e.target.closest(".campo"); if (c) c.classList.remove("ruim"); });
+}
+function lerCli(px, comEmail) {
+  const v = id => $d(px + "-" + id).value.trim();
+  const d = { nome: v("nome").replace(/\s+/g, " "), whatsapp: digitos(v("zap")), nascimento: "", profissao: v("prof"), cep: digitos(v("cep")),
+    logradouro: v("rua"), numero: v("num"), complemento: v("comp"), bairro: v("bairro"), cidade: v("cidade"), uf: v("uf").toUpperCase() };
+  if (comEmail) d.email = v("email").toLowerCase();
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v("nasc"));
+  let anos = 0;
+  if (m) {
+    const dt = new Date(+m[3], +m[2] - 1, +m[1]), hoje = new Date();
+    if (dt.getFullYear() === +m[3] && dt.getMonth() === +m[2] - 1 && dt.getDate() === +m[1] && +m[3] >= 1900 && dt <= hoje) {
+      d.nascimento = m[3] + "-" + m[2] + "-" + m[1];
+      anos = hoje.getFullYear() - dt.getFullYear() - (hoje.getMonth() < dt.getMonth() || (hoje.getMonth() === dt.getMonth() && hoje.getDate() < dt.getDate()) ? 1 : 0);
+    }
+  }
+  let ruim = "";
+  if (d.nome.length < 5 || !d.nome.includes(" ")) ruim = "nome";
+  else if (!/^[1-9]\d\d{8,9}$/.test(d.whatsapp)) ruim = "whatsapp";
+  else if (comEmail && !emailBom(d.email)) ruim = "email";
+  else if (!d.nascimento) ruim = "nascimento";
+  else if (anos < 18) ruim = "idade";
+  else if (d.profissao.length < 2) ruim = "profissao";
+  else if (d.cep.length !== 8) ruim = "cep";
+  else if (d.logradouro.length < 2) ruim = "logradouro";
+  else if (!d.numero) ruim = "numero";
+  else if (d.cidade.length < 2) ruim = "cidade";
+  else if (!/^[A-Z]{2}$/.test(d.uf)) ruim = "uf";
+  return { d, ruim };
+}
+// Mostra o erro, pinta o campo e leva a pessoa até ele.
+function acusarCli(px, campo, erro) {
+  erro.textContent = MSG_CAMPO[campo] || "Confira os dados.";
+  const el = $d(px + "-" + (ID_CAMPO[campo] || campo));
+  if (!el) return;
+  const fim = $d(px + "-end"); if (fim && fim.contains(el)) fim.hidden = false;
+  const cx = el.closest(".campo, .aceite"); if (cx) cx.classList.add("ruim");
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  if (el.type !== "checkbox") el.focus({ preventScroll: true });
+}
+const limparRuim = raiz => raiz.querySelectorAll(".ruim").forEach(x => { if (x.tagName !== "SMALL") x.classList.remove("ruim"); });
+function ocupar(botao, texto) { botao.dataset.t = botao.textContent; botao.textContent = texto; botao.disabled = true; }
+function soltar(botao) { botao.textContent = botao.dataset.t || botao.textContent; botao.disabled = false; }
+
+function vistaCli(id) {
+  document.querySelectorAll("#portao .vista").forEach(v => { v.hidden = v.id !== id; });
+  $d("portao").scrollTop = 0;
+}
+function pintarPortao() {
+  const noDono = passeDono && $d("t-dono").classList.contains("ativa");
+  const fechado = !portaoForcado && (!!tokenCli || !!senhaDono || noDono);
+  document.documentElement.classList.toggle("com-conta", fechado);
+  $d("portao-dono").hidden = !entradaDono;
+  $d("conta-barra").hidden = !(tokenCli && perfilCli);
+  if (perfilCli) $d("conta-ola").textContent = "Olá, " + perfilCli.nome.split(" ")[0];
+}
+function guardarCli(token, perfil) {
+  tokenCli = token; perfilCli = perfil; pendenteCli = "";
+  try { localStorage.setItem("fila-cliente", token); localStorage.setItem("fila-cliente-perfil", JSON.stringify(perfil)); localStorage.removeItem("fila-cliente-pendente"); } catch (x) {}
+}
+function entrouCli(r, aviso) {
+  guardarCli(r.token, r.perfil); portaoForcado = false;
+  document.querySelectorAll("#portao input[type=password], #k-codigo").forEach(i => { i.value = ""; });
+  pintarPortao(); irPara("t-fila");
+  toque(aviso + " Olá, " + r.perfil.nome.split(" ")[0] + "!");
+}
+function sairCli(vista) {
+  tokenCli = ""; perfilCli = null;
+  try { localStorage.removeItem("fila-cliente"); localStorage.removeItem("fila-cliente-perfil"); } catch (x) {}
+  $d("folha-conta").hidden = true; portaoForcado = false; pintarPortao(); vistaCli(vista || "pc-entrar");
+}
+let relogioReenvio;
+function esperaReenvio(seg) {
+  const b = $d("k-reenviar"); clearInterval(relogioReenvio); let falta = seg;
+  const pinta = () => { b.disabled = falta > 0; b.textContent = falta > 0 ? "Enviar outro código (" + falta + " s)" : "Enviar outro código"; };
+  pinta(); relogioReenvio = setInterval(() => { falta--; pinta(); if (falta <= 0) clearInterval(relogioReenvio); }, 1000);
+}
+function irCodigo(email, modoNovo, espera) {
+  emailCodigo = email; modoCodigo = modoNovo;
+  if (modoNovo === "cadastro") { pendenteCli = email; try { localStorage.setItem("fila-cliente-pendente", email); } catch (x) {} }
+  $d("k-email").textContent = email; $d("k-codigo").value = ""; $d("k-erro").textContent = "";
+  $d("k-titulo").textContent = modoNovo === "senha" ? "Crie uma senha nova" : "Confirme o seu e-mail";
+  $d("k-senhas").hidden = modoNovo !== "senha";
+  $d("k-confirmar").textContent = modoNovo === "senha" ? "Salvar a senha e entrar" : "Confirmar";
+  esperaReenvio(espera == null ? 50 : espera);
+  vistaCli("pc-codigo");
+}
+
+ligarCamposCli("c"); ligarCamposCli("m");
+document.querySelectorAll(".regras").forEach(lista => {
+  $d(lista.dataset.de).addEventListener("input", e => {
+    const s = e.target.value, ok = { tam: s.length >= 8, letra: /[A-Za-zÀ-ÿ]/.test(s), num: /[0-9]/.test(s) };
+    lista.querySelectorAll("li").forEach(li => li.classList.toggle("ok", ok[li.dataset.r]));
+  });
+});
+document.querySelectorAll("[data-ver]").forEach(c => c.addEventListener("change", () => c.dataset.ver.split(",").forEach(id => { $d(id).type = c.checked ? "text" : "password"; })));
+document.querySelectorAll("[data-vista]").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.vista === "pc-esqueci") $d("q-email").value = $d("e-email").value;
+  vistaCli(b.dataset.vista);
+}));
+document.querySelectorAll("[data-abrir]").forEach(b => b.addEventListener("click", () => { $d(b.dataset.abrir).hidden = false; }));
+for (const f of ["folha-conta", "folha-priv"]) $d(f).addEventListener("click", e => { if (e.target === $d(f) || e.target.closest("[data-fechar]")) $d(f).hidden = true; });
+$d("c-aceite").addEventListener("change", () => $d("c-aceite-cx").classList.remove("ruim"));
+$d("k-codigo").addEventListener("input", e => { e.target.value = digitos(e.target.value).slice(0, 6); });
+
+$d("f-cadastro").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("c-erro"), botao = $d("c-enviar"); erro.textContent = ""; limparRuim($d("f-cadastro"));
+  const { d, ruim } = lerCli("c", true), s1 = $d("c-senha").value;
+  const campo = ruim || (!senhaBoa(s1) ? "senha" : s1 !== $d("c-senha2").value ? "senha2" : !$d("c-aceite").checked ? "aceite" : "");
+  if (campo) return acusarCli("c", campo, erro);
+  d.senha = s1; d.aceite = true;
+  ocupar(botao, "Enviando o código…");
+  const r = await contaApi("cadastrar", { dados: d });
+  soltar(botao);
+  if (r && r.ok === true) return irCodigo(d.email, "cadastro");
+  if (r && r.motivo === "campo") return acusarCli("c", r.campo, erro);
+  if (r && r.motivo === "aguarde" && pendenteCli === d.email) return irCodigo(d.email, "cadastro", r.segundos);
+  erro.textContent = msgCli(r);
+});
+$d("f-codigo").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("k-erro"), botao = $d("k-confirmar"), cod = digitos($d("k-codigo").value); erro.textContent = ""; limparRuim($d("f-codigo"));
+  if (cod.length !== 6) { erro.textContent = "Digite os 6 números do código."; return; }
+  let r;
+  if (modoCodigo === "senha") {
+    const s1 = $d("k-senha").value;
+    if (!senhaBoa(s1)) return acusarCli("k", "senha", erro);
+    if (s1 !== $d("k-senha2").value) return acusarCli("k", "senha2", erro);
+    ocupar(botao, "Salvando…");
+    r = await rpcCli("fa_cli_nova_senha", { p_email: emailCodigo, p_codigo: cod, p_senha: s1 });
+  } else {
+    ocupar(botao, "Conferindo…");
+    r = await rpcCli("fa_cli_confirmar", { p_email: emailCodigo, p_codigo: cod });
+  }
+  soltar(botao);
+  if (r && r.ok === true) return entrouCli(r, modoCodigo === "senha" ? "Senha nova salva." : "Cadastro confirmado.");
+  erro.textContent = msgCli(r);
+});
+$d("k-reenviar").addEventListener("click", async () => {
+  const b = $d("k-reenviar"); b.disabled = true; $d("k-erro").textContent = "";
+  const r = await contaApi(modoCodigo === "senha" ? "esqueci" : "reenviar", { email: emailCodigo });
+  if (r && r.ok === true) { toque("Enviamos outro código para " + emailCodigo + "."); esperaReenvio(50); return; }
+  if (r && r.motivo === "aguarde") { esperaReenvio(r.segundos || 50); return; }
+  b.disabled = false; $d("k-erro").textContent = msgCli(r);
+});
+$d("k-voltar").addEventListener("click", () => {
+  if (portaoForcado && tokenCli) { portaoForcado = false; pintarPortao(); return; }
+  if (modoCodigo === "senha") return vistaCli("pc-entrar");
+  pendenteCli = ""; try { localStorage.removeItem("fila-cliente-pendente"); } catch (x) {}
+  vistaCli("pc-cadastro");
+});
+$d("f-entrar").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("e-erro"), botao = $d("e-entrar"), email = $d("e-email").value.trim().toLowerCase(), senha = $d("e-senha").value; erro.textContent = "";
+  if (!emailBom(email)) { erro.textContent = MSG_CAMPO.email; return; }
+  if (!senha) { erro.textContent = "Digite a senha."; return; }
+  ocupar(botao, "Entrando…");
+  const r = await rpcCli("fa_cli_entrar", { p_email: email, p_senha: senha });
+  if (r && r.motivo === "confirmar") {                                   // cadastro feito, e-mail ainda não confirmado
+    const k = await contaApi("reenviar", { email });
+    soltar(botao);
+    return irCodigo(email, "cadastro", k && k.motivo === "aguarde" ? k.segundos : 50);
+  }
+  soltar(botao);
+  if (r && r.ok === true) return entrouCli(r, "Entrada feita.");
+  erro.textContent = msgCli(r);
+});
+$d("f-esqueci").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("q-erro"), botao = $d("q-enviar"), email = $d("q-email").value.trim().toLowerCase(); erro.textContent = "";
+  if (!emailBom(email)) { erro.textContent = MSG_CAMPO.email; return; }
+  ocupar(botao, "Enviando o código…");
+  const r = await contaApi("esqueci", { email });
+  soltar(botao);
+  if (r && r.ok === true) return irCodigo(email, "senha");
+  if (r && r.motivo === "aguarde") return irCodigo(email, "senha", r.segundos);
+  erro.textContent = msgCli(r);
+});
+
+// Minha conta: ver e corrigir os dados, trocar a senha, sair e excluir o cadastro.
+$d("abrir-conta").addEventListener("click", () => {
+  const p = perfilCli; if (!p) return;
+  const pos = (id, v) => { $d("m-" + id).value = v || ""; };
+  $d("m-email").textContent = p.email;
+  pos("nome", p.nome); pos("zap", MASCARA.zap(p.whatsapp)); pos("nasc", String(p.nascimento || "").split("-").reverse().join("/")); pos("prof", p.profissao);
+  pos("cep", MASCARA.cep(p.cep)); pos("rua", p.logradouro); pos("num", p.numero); pos("comp", p.complemento); pos("bairro", p.bairro); pos("cidade", p.cidade); pos("uf", p.uf);
+  cepLido.m = p.cep; $d("m-end").hidden = false; $d("m-cep-nota").className = ""; $d("m-cep-nota").textContent = "Mudou de endereço? Digite o CEP novo.";
+  $d("m-erro").textContent = ""; $d("m-excluir-cx").hidden = true; $d("m-excluir-senha").value = ""; $d("m-excluir-erro").textContent = "";
+  limparRuim($d("f-conta")); $d("folha-conta").hidden = false; $d("folha-conta").firstElementChild.scrollTop = 0;
+});
+$d("f-conta").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("m-erro"), botao = $d("m-salvar"); erro.textContent = ""; limparRuim($d("f-conta"));
+  const { d, ruim } = lerCli("m", false);
+  if (ruim) return acusarCli("m", ruim, erro);
+  ocupar(botao, "Salvando…");
+  const r = await rpcCli("fa_cli_salvar", { p_token: tokenCli, p: d });
+  soltar(botao);
+  if (r && r.ok === true) { guardarCli(tokenCli, r.perfil); pintarPortao(); $d("folha-conta").hidden = true; toque("Dados salvos."); return; }
+  if (r && r.motivo === "sessao") return sairCli();
+  if (r && r.motivo === "campo") return acusarCli("m", r.campo, erro);
+  erro.textContent = msgCli(r);
+});
+$d("m-senha").addEventListener("click", async () => {
+  const b = $d("m-senha"), email = perfilCli.email; ocupar(b, "Enviando o código…");
+  const r = await contaApi("esqueci", { email });
+  soltar(b);
+  if (!(r && (r.ok === true || r.motivo === "aguarde"))) { $d("m-erro").textContent = msgCli(r); return; }
+  $d("folha-conta").hidden = true; portaoForcado = true; pintarPortao(); irCodigo(email, "senha", r.ok ? 50 : r.segundos);
+});
+$d("m-sair").addEventListener("click", () => { rpcCli("fa_cli_sair", { p_token: tokenCli }); sairCli(); toque("Você saiu da conta."); });
+$d("m-excluir").addEventListener("click", () => { $d("m-excluir-cx").hidden = false; $d("m-excluir-senha").focus(); });
+$d("m-excluir-ok").addEventListener("click", async () => {
+  const erro = $d("m-excluir-erro"), b = $d("m-excluir-ok"), senha = $d("m-excluir-senha").value; erro.textContent = "";
+  if (!senha) { erro.textContent = "Digite a senha."; return; }
+  ocupar(b, "Excluindo…");
+  const r = await rpcCli("fa_cli_excluir", { p_token: tokenCli, p_senha: senha });
+  soltar(b);
+  if (r && r.ok === true) { sairCli("pc-cadastro"); toque("Cadastro excluído."); return; }
+  if (r && r.motivo === "sessao") return sairCli();
+  erro.textContent = r && r.motivo === "incorreta" ? "Senha incorreta." : msgCli(r);
+});
+
+// O dono chega ao painel pela mesma entrada escondida: 5 toques na linha da versão, agora também na tela de cadastro.
+function passarDono() { passeDono = true; abrirDono(); pintarPortao(); }
+(() => {
+  const linha = $d("portao-versao"); let toques = 0, relogio;
+  linha.textContent = $d("versao").textContent;
+  linha.addEventListener("click", () => {
+    toques++; clearTimeout(relogio); relogio = setTimeout(() => { toques = 0; }, 2500);
+    if (toques >= 5) { toques = 0; liberarEntradaDono(); pintarPortao(); toque("Entrada do dono liberada neste aparelho."); }
+  });
+})();
+$d("portao-dono").addEventListener("click", passarDono);
+document.querySelector("nav").addEventListener("click", () => setTimeout(pintarPortao, 0));
+$d("dono-sair").addEventListener("click", () => setTimeout(pintarPortao, 0));
+
+if (pendenteCli && !tokenCli) irCodigo(pendenteCli, "cadastro", 0);
+pintarPortao();
+// Confere a sessão guardada: se o cadastro foi excluído ou a senha trocada em outro aparelho, pede a entrada de novo.
+if (tokenCli) rpcCli("fa_cli_eu", { p_token: tokenCli }).then(r => {
+  if (r && r.ok === true) { guardarCli(tokenCli, r.perfil); pintarPortao(); } else if (r && r.ok === false) sairCli();
+});
+
 if (conviteDono) abrirDono();
 
 buscar();
