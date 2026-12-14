@@ -378,6 +378,8 @@
   .al-acoes button { margin: 4px; border: 0; border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 0.78rem; font-weight: 800; background: var(--ceu-claro); color: var(--anil); cursor: pointer; }
   .al-acoes button.forte { background: var(--anil); color: #fff; } .al-acoes button.perigo { background: var(--cheio); color: #fff; }
   .al-acoes button:disabled { opacity: 0.5; }
+  .dono-conta { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: -3px; } .dono-conta button { margin: 3px; }
+  .dono-topo button.sair { background: var(--cheio); color: #fff; }
 </style>
 <script>try { if (localStorage.getItem("fila-cliente") || localStorage.getItem("fila-dono")) document.documentElement.classList.add("com-conta"); } catch (x) {}</script>
 </head>
@@ -491,7 +493,7 @@
     </section>
 
     <section class="tela" id="t-dono">
-      <div class="dono-topo"><h2>Área do dono</h2><button id="dono-sair" hidden>Sair</button></div>
+      <div class="dono-topo"><h2>Área do dono</h2><div class="dono-conta"><button type="button" id="dono-trocar" hidden>Alterar a senha</button><button type="button" id="dono-sair" class="sair" hidden>Sair</button></div></div>
       <div id="dono-entrada" class="cartao">
         <p class="nota" id="dono-msg" style="margin:0 0 14px">Entre com a senha do administrador.</p>
         <label class="campo" id="dono-c1">Senha<input type="password" id="dono-senha" autocomplete="current-password"></label>
@@ -503,6 +505,7 @@
       <div id="dono-clientes"></div>
       <div id="dono-horario"></div>
       <div id="dono-painel"></div>
+      <button type="button" class="botao claro" id="dono-sair2" hidden>Sair do painel do dono</button>
     </section>
 
     <footer><b>Versão de teste.</b> A fila mostrada vem de câmeras de demonstração, ainda não das unidades.</footer>
@@ -712,6 +715,23 @@
       <label class="campo">Observação (opcional)<input id="al-obs" maxlength="200"></label>
       <p class="erro" id="al-erro" role="alert"></p>
       <button class="botao" id="al-enviar">Enviar pedido</button>
+    </form>
+  </div>
+</div>
+
+<div class="folha" id="folha-senha-dono" hidden>
+  <div class="cx">
+    <button type="button" class="x" data-fechar aria-label="Fechar">&times;</button>
+    <h2>Alterar a senha do dono</h2>
+    <p class="sub2">A senha nova passa a valer em todos os aparelhos.</p>
+    <form id="f-senha-dono" novalidate>
+      <label class="campo">Senha atual <i class="ob">*</i><input type="password" id="ds-atual" autocomplete="current-password" maxlength="72"></label>
+      <label class="campo">Senha nova <i class="ob">*</i><input type="password" id="ds-senha" autocomplete="new-password" maxlength="72"></label>
+      <p class="regras-t">A senha deve conter:</p><ul class="regras" data-de="ds-senha"><li data-r="tam">mínimo de 8 caracteres</li><li data-r="letra">letra</li><li data-r="num">número</li><li data-r="esp">caractere especial, como @ # $ !</li></ul>
+      <label class="campo">Repita a senha nova <i class="ob">*</i><input type="password" id="ds-senha2" autocomplete="new-password" maxlength="72"><small id="ds-senha2-nota"></small></label>
+      <label class="aceite"><input type="checkbox" id="ds-ver"><span>Mostrar as senhas</span></label>
+      <p class="erro" id="ds-erro" role="alert"></p>
+      <button class="botao" id="ds-salvar">Salvar a senha nova</button>
     </form>
   </div>
 </div>
@@ -1233,7 +1253,7 @@ if (nativo) { try { pref.ligado = !!JSON.parse(nativo.estado()).ligado; guardar(
     else if (dy > 90 && dy > Math.abs(dx) * 1.5) sair();                                                                    // arrastar para baixo fecha
   }, { passive: true });
 })();
-const VERSAO_WEB = "2.8";
+const VERSAO_WEB = "2.9";
 (() => {
   let app = ""; try { if (nativo && nativo.versao) app = nativo.versao(); } catch (x) {}
   document.getElementById("versao").textContent = "Pop Ducha · " + (nativo ? "aplicativo Android " + (app || "1.2 ou anterior") + " · " : "") + "tela " + VERSAO_WEB;
@@ -1260,7 +1280,7 @@ function abrirDono() {
   if (senhaDono) carregarDono(); else prepararEntrada();
 }
 async function prepararEntrada() {
-  $d("dono-painel").innerHTML = ""; $d("dono-horario").innerHTML = ""; $d("dono-clientes").innerHTML = ""; $d("dono-alugueis").innerHTML = ""; $d("dono-entrada").hidden = false; $d("dono-sair").hidden = true; $d("dono-erro").textContent = "";
+  $d("dono-painel").innerHTML = ""; $d("dono-horario").innerHTML = ""; $d("dono-clientes").innerHTML = ""; $d("dono-alugueis").innerHTML = ""; $d("dono-entrada").hidden = false; $d("dono-sair").hidden = true; $d("dono-trocar").hidden = true; $d("dono-sair2").hidden = true; $d("folha-senha-dono").hidden = true; $d("dono-erro").textContent = "";
   let e = {}; try { e = await (await rpc("fa_admin_estado", {})).json(); } catch (x) {}
   const criar = (!!conviteDono || e.primeiro_livre) && e.convite_aberto && !e.tem_senha;
   $d("dono-c2").hidden = !criar;
@@ -1328,7 +1348,7 @@ async function carregarDono() {
   entradaDono = true;
   pintarModo();
   const d = await r.json();
-  $d("dono-entrada").hidden = true; $d("dono-sair").hidden = false;
+  $d("dono-entrada").hidden = true; $d("dono-sair").hidden = false; $d("dono-trocar").hidden = false; $d("dono-sair2").hidden = false;
   if (!$d("dono-horario").innerHTML) pintarHorario();      // só na entrada: a atualização de 1 em 1 minuto não apaga o que está sendo digitado
   const soma = k => d.unidades.reduce((t, u) => t + u[k], 0);
   const horas = Array.from({ length: 15 }, (_, i) => i + 6);          // 6h às 20h
@@ -1397,7 +1417,7 @@ pintarModo();
 // Puxar a tela para baixo atualiza o aplicativo (busca a versão mais nova no servidor).
 (() => {
   const faixa = $d("puxar"); let y0 = null, puxado = 0;
-  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-doc").hidden && $d("folha-aceite").hidden && $d("folha-aluguel").hidden && document.documentElement.classList.contains("com-conta");
+  const livre = () => window.scrollY <= 0 && $d("folha").hidden && $d("chamada").hidden && $d("folha-conta").hidden && $d("folha-doc").hidden && $d("folha-aceite").hidden && $d("folha-aluguel").hidden && $d("folha-senha-dono").hidden && document.documentElement.classList.contains("com-conta");
   addEventListener("touchstart", e => { y0 = livre() ? e.touches[0].clientY : null; puxado = 0; }, { passive: true });
   addEventListener("touchmove", e => {
     if (y0 == null) return;
@@ -1623,7 +1643,7 @@ document.querySelectorAll(".regras").forEach(lista => {
   });
 });
 // Confirmação da senha: avisa na hora se as duas são iguais.
-for (const px of ["c", "k"]) {
+for (const px of ["c", "k", "ds"]) {
   const a = $d(px + "-senha"), b = $d(px + "-senha2"), nota = $d(px + "-senha2-nota");
   const ver = () => { const igual = a.value === b.value;
     nota.textContent = !b.value ? "" : igual ? "As duas senhas são iguais." : "As duas senhas não são iguais."; nota.className = igual ? "bom" : "ruim"; };
@@ -2126,6 +2146,34 @@ setInterval(() => { if (tokenCli && document.visibilityState === "visible" && (a
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tokenCli) carregarAlugueis(); });
 document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.tela === "t-locacao" && tokenCli) carregarAlugueis(); });
 if (tokenCli) carregarAlugueis();
+
+// ---- tela 2.9: o dono altera a própria senha e sai pelo painel ----
+$d("dono-trocar").addEventListener("click", () => {
+  $d("f-senha-dono").reset(); $d("ds-erro").textContent = ""; $d("ds-senha2-nota").textContent = "";
+  $d("f-senha-dono").querySelectorAll(".regras li").forEach(li => li.classList.remove("ok"));
+  ["ds-atual", "ds-senha", "ds-senha2"].forEach(i => { $d(i).type = "password"; });
+  $d("folha-senha-dono").hidden = false; $d("folha-senha-dono").firstElementChild.scrollTop = 0;
+});
+$d("ds-ver").addEventListener("change", e => ["ds-atual", "ds-senha", "ds-senha2"].forEach(i => { $d(i).type = e.target.checked ? "text" : "password"; }));
+$d("folha-senha-dono").addEventListener("click", e => { if (e.target === $d("folha-senha-dono") || e.target.closest("[data-fechar]")) $d("folha-senha-dono").hidden = true; });
+$d("dono-sair2").addEventListener("click", () => { $d("dono-sair").click(); window.scrollTo({ top: 0 }); });
+$d("f-senha-dono").addEventListener("submit", async e => {
+  e.preventDefault();
+  const erro = $d("ds-erro"), b = $d("ds-salvar"), atual = $d("ds-atual").value, nova = $d("ds-senha").value; erro.textContent = "";
+  if (!atual) { erro.textContent = "Digite a senha atual."; return $d("ds-atual").focus(); }
+  if (!senhaBoa(nova)) { erro.textContent = MSG_CAMPO.senha; return $d("ds-senha").focus(); }
+  if (nova !== $d("ds-senha2").value) { erro.textContent = MSG_CAMPO.senha2; return $d("ds-senha2").focus(); }
+  if (nova === atual) { erro.textContent = "A senha nova precisa ser diferente da atual."; return $d("ds-senha").focus(); }
+  ocupar(b, "Salvando…");
+  const r = await rpcCli("fa_admin_trocar", { p_atual: atual, p_nova: nova });
+  soltar(b);
+  if (r && r.ok === true) {
+    senhaDono = nova; try { localStorage.setItem("fila-dono", nova); } catch (x) {}
+    $d("folha-senha-dono").hidden = true; toque("Senha do dono alterada."); return;
+  }
+  erro.textContent = r && r.motivo === "senha" ? "A senha atual não confere." : r && r.motivo === "fraca" ? MSG_CAMPO.senha
+    : r && r.motivo === "igual" ? "A senha nova precisa ser diferente da atual." : "Não deu certo agora. Tente de novo.";
+});
 
 if (pendenteCli && !tokenCli) irCodigo(pendenteCli, "cadastro", 0);
 pintarPortao();
